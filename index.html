@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Instrumentos</title>
+<meta name="theme-color" content="#F3F2E8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Fig;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
+:root{--bg:#F3F2E8;--card:#fff;--ink:#23221A;--mut:#655F54;--deep:#35331B;--lima:#D3CC1C;--soft:#E9E7CC;--txt:#5C5800;--or:#B85A00;--line:#E4E1D2;color-scheme:light}
+.dark{--bg:#17160F;--card:#25241A;--ink:#F2F0E2;--mut:#B5B09D;--deep:#3A381C;--lima:#D3CC1C;--soft:#3A3820;--txt:#DAD43E;--or:#FFA24D;--line:#3A382A;color-scheme:dark}
+[data-t]:not([data-t=arauco]){--bg:oklch(.962 .012 var(--h));--deep:oklch(.31 var(--c) var(--h));--lima:oklch(.83 var(--ca) var(--ha));--soft:oklch(.915 calc(var(--c)*.7) var(--h));--txt:oklch(.43 calc(var(--c)*1.6) var(--h));--line:oklch(.9 .014 var(--h));--mut:oklch(.47 .02 var(--h))}
+.dark[data-t]:not([data-t=arauco]){--bg:oklch(.18 .014 var(--h));--card:oklch(.25 .018 var(--h));--deep:oklch(.34 var(--c) var(--h));--soft:oklch(.34 calc(var(--c)*.7) var(--h));--txt:oklch(.84 calc(var(--ca)*.8) var(--ha));--line:oklch(.34 .018 var(--h));--mut:oklch(.76 .02 var(--h))}
+[data-t=naranjo]{--h:50;--c:.055;--ha:62;--ca:.155}[data-t=azul]{--h:250;--c:.07;--ha:225;--ca:.12}[data-t=bosque]{--h:155;--c:.055;--ha:145;--ca:.17}[data-t=ciruela]{--h:335;--c:.065;--ha:350;--ca:.12}[data-t=grafito]{--h:260;--c:.012;--ha:255;--ca:.035}
+.set{background:var(--card);border-radius:24px;padding:16px 18px;margin-bottom:12px}.set h2{margin-bottom:12px}.sg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:26px;padding:4px}.sg button{text-align:center;min-height:46px;border-radius:23px;font-weight:650;font-size:16px}.sg .on{background:var(--card)}.sg+h2,.tm+h2{margin-top:18px}
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tm button{text-align:center;font-size:16px;font-weight:600}.tm .m{display:block;height:62px;border-radius:18px;background:var(--bg);border:2px solid var(--line);position:relative;margin-bottom:5px;overflow:hidden}.tm .m::before{content:"";position:absolute;left:9px;right:9px;top:9px;height:22px;border-radius:8px;background:var(--deep)}.tm .m::after{content:"";position:absolute;right:13px;bottom:9px;width:24px;height:24px;border-radius:50%;background:var(--lima)}.m[data-t=arauco]{--bg:#F3F2E8;--deep:#35331B;--lima:#D3CC1C;--line:#E4E1D2}.tm .on .m{border-color:var(--deep);outline:2px solid var(--deep)}.dark .tm .on .m{border-color:var(--lima);outline-color:var(--lima)}
+.fi{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 0;border-top:1px solid var(--line)}.fi:first-of-type{border:0}.fi div{flex:1}.fi b{font-weight:650;display:block;line-height:1.25}.fi small{color:var(--mut);font-size:16px}.fi em{font-style:normal;color:var(--txt);font-weight:700;font-size:16px}
+#app.gr{zoom:1.12}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.4 Fig,system-ui,sans-serif}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#app{max-width:480px;margin:0 auto;padding:14px 16px 40px;min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}h1{font-size:32px;letter-spacing:-.03em;margin:0;line-height:1.1}.mut{color:var(--mut);font-size:16px}.ib{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bus{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0 10px}.q{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:28px;padding:0 8px 0 20px;height:60px;box-shadow:0 3px 14px #0000000f}.q input{flex:1;min-width:0;border:0;background:none;color:inherit;font:600 21px Fig;outline:0;height:100%}.q input::placeholder{color:var(--mut);font-weight:400}
+.hero{background:var(--deep);color:#fff;border-radius:28px;padding:18px 20px;margin:4px 0 14px;display:flex;justify-content:space-between;align-items:center}.hero b{font-size:40px;letter-spacing:-.03em;line-height:1;display:block}.hero span{color:#ffffffd0;font-size:16px}.hero .ok{background:var(--lima);color:#23221A;border-radius:20px;padding:8px 14px;font-weight:700;font-size:16px}
+.fam{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}.fam button{background:var(--card);border-radius:22px;padding:13px 14px}.fam svg{color:var(--txt);width:28px;height:28px}.fam b{display:block;margin-top:6px;line-height:1.15;font-size:17px}.fam small{color:var(--mut);font-size:15px}
+h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}.it{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:12px 14px;margin-bottom:8px;width:100%}.it .c{width:46px;height:46px;border-radius:16px;background:var(--soft);color:var(--txt);display:grid;place-items:center;flex:none}.it div{min-width:0;flex:1}.it b{font-size:20px;letter-spacing:.01em;display:block;line-height:1.2}.it p{margin:0;color:var(--mut);font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}mark{background:var(--lima);color:#23221A;border-radius:4px}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.chip{background:var(--card);border-radius:22px;padding:10px 16px;font-weight:600;font-size:16px;white-space:nowrap}.chip.on{background:var(--deep);color:#fff}
+.cab{background:var(--deep);color:#fff;border-radius:28px;padding:18px 20px;margin-bottom:12px}.cab .t{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.cab p{margin:4px 0 0;color:#ffffffdd;line-height:1.3}.cab .ub{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:17px}.cab .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cab .r span{background:#ffffff1f;border-radius:16px;padding:6px 13px;font-weight:600;font-size:16px}.cab .r .m{background:var(--lima);color:#23221A}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:26px;padding:4px;margin-bottom:12px}.tabs button{text-align:center;height:46px;border-radius:23px;font-weight:650;font-size:16px}.tabs .on{background:var(--card)}
+.card{background:var(--card);border-radius:24px;padding:16px 18px 10px;margin-bottom:10px}.card h2{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.card h2 button{color:var(--txt);font-size:16px;font-weight:700;min-height:40px}.f{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}.f:first-of-type{border:0}.f span{color:var(--mut);font-size:16px;flex:none}.f b{font-weight:650;text-align:right;overflow-wrap:anywhere}.falta{color:var(--or);font-size:16px;padding:9px 0;border-top:1px solid var(--line)}
+.io{display:grid;grid-template-columns:1.9fr 1fr 1fr;gap:8px;margin:8px 0}.io div{background:var(--soft);border-radius:16px;padding:9px 11px}.io span{display:block;font-size:15px;color:var(--mut)}.io b{font-size:19px;overflow-wrap:anywhere;line-height:1.15;display:block}
+.bn{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:10px;min-height:48px;font-size:16px}.bn span{color:var(--mut);white-space:nowrap}.bn b{font-size:18px;font-weight:750;white-space:nowrap;margin-left:auto}.bn b small{font-size:16px;font-weight:600;color:var(--mut)}.bn em{font-style:normal;font-weight:700;color:var(--txt);margin-left:auto}.bn .bar{position:relative;flex:1 1 0;min-width:24px;height:6px;border-radius:3px;background:var(--soft)}.bar i{position:absolute;top:0;bottom:0;background:var(--lima);border-radius:3px;min-width:6px;box-shadow:inset 0 0 0 1px #35331B60}
+.velo{position:fixed;inset:0;background:#0008;z-index:9;display:flex;align-items:flex-end;justify-content:center}.hoja{background:var(--bg);width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:22px 18px 24px}.hoja h2{font-size:24px;margin-bottom:4px}.dos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 4px}.cam{display:block;font-size:16px;color:var(--mut)}.cam input{display:block;width:100%;height:58px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:650 22px Fig;padding:0 14px;margin-top:4px}.err{color:var(--or);font-weight:600;min-height:26px;font-size:16px;margin:6px 0}.btn{width:100%;min-height:58px;border-radius:29px;background:var(--deep);color:#fff;font-weight:700;text-align:center;margin-top:8px}.btn.s{background:var(--card);color:var(--txt)}
+.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.acc :is(button,a){color:inherit;text-decoration:none;background:var(--card);border-radius:20px;padding:11px 6px;text-align:center;font-weight:650;font-size:16px;display:grid;justify-items:center;gap:4px}.acc svg{color:var(--txt)}.nada{text-align:center;color:var(--mut);padding:36px 20px}
+
+.ib[hidden]{display:none}.aviso{display:flex;gap:12px;align-items:center;width:100%;background:var(--soft);border-radius:20px;padding:11px 16px;margin-bottom:12px;font-weight:600;font-size:16px}.aviso svg{color:var(--txt)}.aviso.mal svg{color:var(--or)}
+.io4{border-top:1px solid var(--line);padding:9px 0}.io4:first-of-type{border:0}.io4 h3{font-size:16px;font-weight:600;color:var(--mut);margin:0}.vacio{color:var(--mut);font-weight:500}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:448px;margin:auto;background:var(--ink);color:var(--bg);border-radius:20px;padding:14px 18px;font-weight:600;z-index:20;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}#toast.on{opacity:1;transform:none}
+.hoja{max-height:92vh;overflow:auto;overscroll-behavior:contain}.hoja .btn,.hoja .err{position:relative}.gt{font-weight:750;margin:18px 0 0;font-size:18px}.cam{margin-top:12px}.cam select,.cam textarea{display:block;width:100%;min-height:58px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:600 20px Fig,system-ui;padding:14px;margin-top:4px;resize:none;overflow:hidden}.cam select{padding:0 12px}.cam :is(input,select,textarea):focus{outline:0;border-color:var(--txt)}.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn:disabled{opacity:.5}.conf{background:var(--card);border-radius:20px;padding:14px 16px;margin-top:12px}.conf p{margin:4px 0}.a{color:var(--txt);font-weight:700}.fi em:empty{display:none}
+#app{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}.top{padding-top:env(safe-area-inset-top,0px)}h1,h2,h3{text-wrap:balance}
+.gira{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px){#app{max-width:1120px;padding:22px 32px 48px}.fam{grid-template-columns:repeat(6,1fr)}.lis,.sec{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.lis .it,.sec .card{margin:0}.it:hover,.fam button:hover,.chip:not(.on):hover{box-shadow:0 0 0 2px var(--txt)}.velo{align-items:center}.hoja{border-radius:28px;max-width:560px}.ajs{max-width:620px;margin:auto}}
+.q input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}.bn .bar{min-width:0}.bn b{flex:none}
+@media(min-width:900px){.lis,.sec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+const P={mas:'M12 5v14M5 12h14',ok:'M5 12.500l4.500 4.500L19 7.500',alerta:'M12 4l9 16H3zM12 10v4M12 17h.01',nube:'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.500 4.300 4.300 0 0 0 7 18z',eng:'M12 15.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM19.400 13.500l1.600 1.200-2 3.500-1.900-.8a7.500 7.500 0 0 1-2.500 1.500L14.300 21h-4.600l-.3-2.100a7.500 7.500 0 0 1-2.500-1.500l-1.900.8-2-3.500 1.600-1.200a7.500 7.500 0 0 1 0-3L3 9.300l2-3.500 1.900.8a7.500 7.500 0 0 1 2.500-1.500L9.700 3h4.600l.3 2.100a7.500 7.500 0 0 1 2.500 1.500l1.900-.8 2 3.500-1.600 1.200a7.500 7.500 0 0 1 0 3z',lupa:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',x:'M6 6l12 12M18 6L6 18',atras:'M15 5l-7 7 7 7',flujo:'M3 8c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0',presion:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 12l4-4M7 12h.01M12 7h.01M17 13h.01',temp:'M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0zM12 9v8',nivel:'M5 3v18h14V3M5 12c2.3-2 4.700 2 7 0s4.700 2 7 0',valv:'M4 8v10l8-5 8 5V8l-8 5zM12 13V5M8 5h8',otro:'M4 12h4l2-6 4 12 2-6h4',switch:'M4 17h5l8-8M17 17h3M9 17h.01',anal:'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8',pin:'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 10h.01',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6',carp:'M3 6h6l2 3h10v10H3z',ruta:'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7'};
+const VERSION = '1.0';
+// La misma pantalla sirve para la APK (API con clave) y para la web de Apps Script (google.script.run).
+const GAS = typeof google !== 'undefined' && !!(google.script && google.script.run);
+const $ = s => document.querySelector(s);
+const E = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const I = (n, c) => `<svg class="i ${c || ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const pl = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const clave = t => String(t || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const mil = n => Number(n).toLocaleString('es-CL');
+
+// ---------- Memoria del celular ----------
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return ''; };
+let bd = null;
+function abreBd() {
+  return new Promise(ok => {
+    try {
+      const r = indexedDB.open('instrumentos', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => { bd = r.result; ok(); }; r.onerror = r.onblocked = () => ok();
+    } catch (e) { ok(); }
+  });
+}
+const lee = k => new Promise(ok => { if (!bd) return ok(null); try { const r = bd.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => ok(r.result ?? null); r.onerror = () => ok(null); } catch (e) { ok(null); } });
+const pone = (k, v) => new Promise(ok => { if (!bd) return ok(false); try { const t = bd.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => ok(true); t.onerror = t.onabort = () => ok(false); } catch (e) { ok(false); } });
+
+// ---------- Conexión ----------
+const conectada = () => GAS || !!window.__mockApi || !!(ls('ins_url') && ls('ins_key'));
+async function api(fn, ...args) {
+  if (window.__mockApi) return window.__mockApi(fn, args);
+  if (GAS) return new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => { const x = new Error(e && e.message || String(e)); x.red = /network|conexi|NetworkError|HTTP 0/i.test(x.message); no(x); })[fn](...args));
+  let j;
+  try {
+    const r = await fetch(ls('ins_url'), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: ls('ins_key'), fn, args }) });
+    j = await r.json();
+  } catch (e) { const x = new Error('Sin conexión'); x.red = true; throw x; }
+  if (!j.ok) throw new Error(j.error || 'La planilla no respondió bien');
+  return j.data;
+}
+
+// ---------- Datos ----------
+const FAM = [['flujo', 'Flujo', /^(FT|FTT|FIT|FE)$/], ['presion', 'Presión', /^(PT|PDT|PIT)$/], ['temp', 'Temperatura', /^(TT|TE|TIT)$/], ['nivel', 'Nivel', /^(LT|LTX|LIT)$/], ['valv', 'Válvulas', /(CV|SV|RV)[A-Z]?$/], ['anal', 'Analítica', /^(AT|CT|NT|DT|XAT|AI)$/], ['switch', 'Switches', /(SL|SH|SLL|SHH|LS|ZS)$/], ['otro', 'Otros', /./]];
+const NORMAL = ['Normal mín', 'Normal máx', 'Normal unidad', 'Normal comentario'];
+let T = null, L = [], K = {}, X = {}, RU = {}, RT = {}, CJ = {}, COLA = [], REC = [], DOC = {};
+let hora = 0, bajando = false, enviando = false, falla = '';
+const esV = r => r.f[1] === 'Válvulas';
+const v = x => { x = String(x ?? '').trim(); return x === '-' || x === '--' ? '' : x; };
+const vale = x => { x = v(x); return x === 'N/A' ? '' : x; };
+const dato = (r, c) => K[c] === undefined ? '' : v(r[K[c]]);
+const crudo = (r, c) => K[c] === undefined ? '' : String(r[K[c]] ?? '').trim();
+function indexa(r) {
+  const k = clave(r[0]), f = (k.replace(/^\d+/, '').match(/^[A-Z]+/) || [''])[0];
+  r.t = r[0]; r.k = k; r.f = FAM.find(x => x[2].test(f)) || FAM[7]; r.sv = /SV/.test(f); r.ru = RU[k] || null;
+  r.d = v(r.ru && r.ru[4]) || dato(r, 'Servicio');
+  r.b = pl([r.t, k, dato(r, 'Servicio'), r.d, 'Marca Modelo|Sensor marca|Sensor modelo|Transm. marca|Transm. modelo'.split('|').map(c => dato(r, c)).join(' '), dato(r, 'Marca'), dato(r, 'Modelo'), dato(r, 'Ubicación'), dato(r, 'Tipo'), dato(r, 'Sensor tipo'), 'ruta ' + nRuta(r)].join(' '));
+}
+const nRuta = r => String(r.ru ? r.ru[1] : dato(r, 'NRUTA')).replace(/\D+/g, '');
+function monta(d) {
+  T = d; K = {}; X = {}; RU = {}; RT = {}; CJ = {};
+  d.h.forEach((h, i) => { if (h && K[h] === undefined) K[h] = i; });
+  d.rutas.forEach(x => { const k = clave(x[0]); if (!RU[k]) RU[k] = x; });
+  d.io.forEach(x => { if (x[0]) CJ[clave(x[0])] = v(x[1]); });
+  L = d.d; L.forEach(r => { indexa(r); X[r.k] = r; });
+  // Lo que falta por enviar se vuelve a poner encima de lo recién bajado.
+  COLA.forEach(q => { if (q.cambios) aplicaLocal(q.tag, q.cambios, q.conf ? 0 : 1); });
+}
+function aplicaLocal(tag, cs, si) {
+  const r = X[clave(tag)]; if (!r || !si) return;
+  cs.forEach(c => { if (K[c.campo] === undefined) { K[c.campo] = T.h.length; T.h.push(c.campo); } r[K[c.campo]] = c.despues; }); indexa(r);
+}
+function ponFila(tag, fila) { const r = X[clave(tag)]; if (!r) return; const n = Math.max(T.h.length, r.length); for (let i = 0; i < n; i++) r[i] = fila[i] ?? ''; indexa(r); }
+const guardaDatos = () => pone('datos', { T: { ...T, d: T.d.map(r => Array.from(r, x => x ?? '')) }, hora });
+const guardaCola = () => pone('cola', COLA);
+
+async function baja(forzar) {
+  if (bajando || !conectada()) return; bajando = true; pintaEstado();
+  try {
+    const d = await api('getTodo', forzar ? '' : (T && T.ver) || '');
+    if (!d.igual) { monta(d); hora = Date.now(); await guardaDatos(); } else { hora = Date.now(); if (T) guardaDatos(); }
+    falla = ''; if (forzar === 2) toast('Datos actualizados');
+  } catch (e) { falla = e.red ? 'red' : e.message; if (forzar === 2 || !T) toast(e.red ? 'Sin conexión' : e.message); }
+  bajando = false; repinta();
+}
+async function envia() {
+  if (enviando || !conectada()) return; enviando = true;
+  try {
+    for (const q of COLA.slice()) {
+      if (q.conf || q.err || COLA.some(o => o !== q && o.tag === q.tag && o.conf && COLA.indexOf(o) < COLA.indexOf(q))) continue;
+      try {
+        if (q.rep) { const x = await api('agregarRep', q.tag, q.rep, q.id); T.rep.push(x.fila); }
+        else {
+          const x = await api('guardar', q.tag, q.cambios);
+          if (!x.ok) { q.conf = x.conflictos; ponFila(q.tag, x.fila); COLA.filter(o => o !== q && o.tag === q.tag && o.cambios && !o.conf).forEach(o => aplicaLocal(o.tag, o.cambios, 1)); await guardaCola(); continue; }
+          ponFila(q.tag, x.fila); COLA.filter(o => o !== q && o.tag === q.tag && o.cambios && !o.conf).forEach(o => aplicaLocal(o.tag, o.cambios, 1));
+        }
+        COLA = COLA.filter(o => o !== q); await guardaCola(); await guardaDatos(); falla = '';
+      } catch (e) {
+        if (e.red) { falla = 'red'; clearTimeout(envia.t); envia.t = setTimeout(envia, 20000); break; }
+        q.err = e.message; await guardaCola();
+      }
+    }
+  } finally { enviando = false; }
+  repinta();
+}
+async function encola(q) { q.id = nuevoId(); q.en = Date.now(); COLA.push(q); if (q.cambios) aplicaLocal(q.tag, q.cambios, 1); await guardaCola(); await guardaDatos(); repinta(); envia(); }
+
+// ---------- Fichas: una sola definición para mostrar y para editar ----------
+const OP = {
+  norma: ['ANSI B16.5', 'DIN EN 1092-1', 'JIS B2220', 'Tri-clamp ISO 2852', 'NPT', 'Otra'], conex: ['Wafer', 'Brida', 'Roscada', 'Tri-clamp', 'Soldada', 'Inserción'], orient: ['Horizontal', 'Vertical', 'Inclinada'],
+  flujo: ['→ Izquierda a derecha', '← Derecha a izquierda', '↓ Arriba hacia abajo', '↑ Abajo hacia arriba'], hilos: ['2 hilos', '4 hilos'], tension: ['24 VDC (lazo)', '24 VDC', '220 VAC', 'Neumática'],
+  senal: ['4-20 mA', '0-20 mA', 'Digital', 'Discreta'], proto: ['HART', 'Foundation Fieldbus', 'Profibus PA', 'Profibus DP', 'Modbus', 'Ninguno'], falla: ['Cierra', 'Abre', 'Última posición'],
+  accion: ['Resorte abre', 'Resorte cierra', 'Doble acción'], carrera: ['90°', 'Lineal'], fin: ['Switch', 'Transmisor posición', 'No tiene'], sino: ['Sí', 'No']
+};
+const SEN = ['Comando/Medición', 'SW abierto', 'SW cerrado', 'Posición'];
+// Campo: [etiqueta, columna, opciones, tipo ('n' número), columna de respaldo]
+const SEC = {
+  cab: ['Identificación', [['Servicio', 'Servicio'], ['Ubicación física', 'Ubicación'], ['Rango', 'Rango']]],
+  sensor: ['Sensor', [['Tipo', 'Sensor tipo', 0, 0, 'Tipo'], ['Marca', 'Sensor marca', 0, 0, 'Marca'], ['Modelo', 'Sensor modelo', 0, 0, 'Modelo'], ['N° serie', 'Sensor N° serie', 0, 0, 'N_Serie'], ['Diámetro', 'Diámetro', 0, 0, 'Tamaño'], ['Clase', 'Clase / presión']]],
+  transm: ['Transmisor', [['Marca', 'Transm. marca'], ['Modelo', 'Transm. modelo'], ['N° serie', 'Transm. N° serie'], ['Hilos', 'Hilos', 'hilos'], ['Tensión', 'Tensión alimentación', 'tension'], ['Panel', 'Panel alimentación', 0, 'h4'], ['Circuito', 'Circuito', 0, 'h4'], ['Ubicación panel', 'Ubicación panel', 0, 'h4']]],
+  lazo: ['Lazo y caja I/O', [['Señal', 'Señal', 'senal'], ['Protocolo', 'Protocolo', 'proto']]],
+  fis1: ['Conexión a proceso', [['Diámetro', 'Diámetro', 0, 0, 'Tamaño'], ['Norma', 'Norma conexión', 'norma'], ['Clase', 'Clase / presión'], ['Tipo conexión', 'Tipo conexión', 'conex'], ['Largo cara a cara (mm)', 'Largo cara a cara (mm)', 0, 'n']]],
+  fis2: ['Material y montaje', [['Material sensor', 'Material cuerpo/sensor'], ['Orientación', 'Orientación', 'orient'], ['Sentido de flujo', 'Sentido de flujo', 'flujo']]],
+  fis3: ['Datos de proceso', [['Producto', 'Producto'], ['Temperatura (°C)', 'Temperatura proceso (°C)', 0, 'n'], ['Presión', 'Presión proceso'], ['Flujo normal', 'Flujo normal']]],
+  cuerpo: ['Cuerpo', [['Marca', 'Marca'], ['Modelo', 'Modelo'], ['N° serie', 'N_Serie'], ['Tipo', 'Tipo'], ['Diámetro', 'Diámetro', 0, 0, 'Tamaño'], ['Clase', 'Clase / presión']]],
+  act: ['Actuador y posicionador', [['Falla segura', 'Válv. falla segura', 'falla'], ['Actuador', 'Válv. actuador'], ['Acción', 'Válv. acción', 'accion'], ['Posicionador', 'Válv. posicionador'], ['Aire instrumentos', 'Válv. aire instrumentos']]],
+  vf1: ['Conexión y material', [['Conexión', 'Tipo conexión', 'conex'], ['Norma', 'Norma conexión', 'norma'], ['Material cuerpo', 'Material cuerpo/sensor'], ['Asiento', 'Válv. asiento'], ['Cv', 'Válv. Cv', 0, 'n']]],
+  vf2: ['Accesorios', [['Carrera', 'Válv. carrera', 'carrera'], ['Fin de carrera', 'Válv. fin de carrera', 'fin'], ['Solenoide', 'Válv. solenoide', 'sino'], ['Restrictor', 'Válv. restrictor', 'sino']]]
+};
+const num = x => { const s = String(x ?? '').trim().replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(s) ? +s : null; };
+const dec = n => String(n).replace('.', ',');
+function rango(r) {
+  if (esV(r)) return { a: 0, b: 100, u: '%' };
+  const m = dato(r, 'Rango').replace(/(\d),(\d)/g, '$1.$2').match(/^\s*(-?\d+(?:\.\d+)?)\s*(?:-|–|a|A|\x2f)\s*(-?\d+(?:\.\d+)?)\s*(.*)$/);
+  return !m || +m[1] >= +m[2] ? null : { a: +m[1], b: +m[2], u: m[3].trim() || dato(r, 'Unidad') };
+}
+function rangoTxt(r) {
+  const g = esV(r) ? null : rango(r); if (!g) return dato(r, 'Rango');
+  const u = g.u.replace(/^L\x2fMIN$/i, 'L/min').replace(/^KPA$/i, 'kPa').replace(/^T(ON)?\x2fHR?$/i, 't/h').replace(/^(°|º|o)?C$/i, '°C').replace(/^MM$/i, 'mm').replace(/^PH$/i, 'pH').replace(/^BAR$/i, 'bar'), f = n => Math.abs(n) >= 1000 ? mil(n) : dec(n);
+  return f(g.a) + ' a ' + f(g.b) + (u ? ' ' + u : '');
+}
+const lapiz = (id, t) => T.editar ? `<button data-a="edita" data-x="${id}" aria-label="Editar ${E(t)}">Editar</button>` : '';
+function sec(id, r, extra) {
+  const [t, cs] = SEC[id], c4 = /^4/.test(dato(r, 'Hilos')), falta = [];
+  const h = cs.map(([l, c, , tp, fb]) => {
+    if (tp === 'h4' && !c4 && !vale(dato(r, c))) return '';
+    let x = dato(r, c); if (!x && fb && !dato(r, 'Transm. ' + fb.toLowerCase())) x = vale(dato(r, fb));
+    if (!x) { falta.push(l.replace(/ \(.*/, '').toLowerCase()); return ''; }
+    return `<div class="f"><span>${l}</span>${x === 'N/A' ? '<b class="vacio">No aplica</b>' : `<b>${E(x)}</b>`}</div>`;
+  }).join(''), n = falta.length;
+  return `<section class="card"><h2>${t}${lapiz(id, t)}</h2>${h}${extra || ''}${n ? `<div class="falta">${n === 1 ? 'Falta 1 dato' : 'Faltan ' + n + ' datos'}: ${falta.slice(0, 3).join(', ')}${n > 3 ? ' y más' : ''}</div>` : ''}</section>`;
+}
+const caja3 = (c, m, n) => `<div class="io"><div><span>Caja I/O</span><b>${E(c || '?')}</b></div><div><span>Módulo</span><b>${E(m || '?')}</b></div><div><span>Canal</span><b>${E(n || '?')}</b></div></div>`;
+function lazo(r) {
+  const val = esV(r), var0 = /^VARIAS/i.test(dato(r, SEN[0] + ' – Caja')), sa = dato(r, 'Caja I/O').split('|').map(x => x.trim()).filter(Boolean);
+  let h = '', ub = '';
+  if (var0 && sa.length > 1) {
+    h = sa.map((x, i) => { const m = x.match(/^(.*?)[_\- ]*M(\d+)\s*C(\d+)$/i); if (!ub) ub = CJ[clave(m ? m[1] : x)] || ''; return `<div class="io4"><h3>Señal ${i + 1}, sin asignar</h3>${m ? caja3(m[1], m[2], m[3]) : caja3(x)}</div>`; }).join('') + `<div class="falta">Este equipo tiene ${sa.length} señales. Toca Editar para decir cuál es cada una.</div>`;
+  } else SEN.forEach((s, i) => {
+    const c = dato(r, s + ' – Caja'); if (i && !vale(c)) return;
+    if (!i) ub = CJ[clave(c)] || '';
+    h += `<div class="io4"><h3>${i ? s : val ? 'Comando' : 'Medición'}</h3>${vale(c) ? caja3(c, dato(r, s + ' – Mód'), dato(r, s + ' – Canal')) : `<div class="${c ? 'vacio' : 'falta'}" style="border:0">${c ? 'No aplica' : 'Falta la caja I/O'}</div>`}</div>`;
+  });
+  ub = ub || vale(dato(r, 'Ubicación Caja I/O'));
+  return sec('lazo', r, h + (ub ? `<p class="mut" style="margin:2px 0 10px">Caja en ${E(ub)}</p>` : ''));
+}
+function repuestos(r) {
+  const mo = ['Modelo', 'Transm. modelo', 'Sensor modelo'].map(c => clave(vale(dato(r, c)))).filter(Boolean);
+  const R = T.rep.filter(x => x[2] && (clave(x[0]) === r.k || x[1] && mo.includes(clave(x[1])))).map(x => [x[2], x[3], x[4]]).concat(COLA.filter(q => q.rep && clave(q.tag) === r.k).map(q => [q.rep.sap, q.rep.desc, q.rep.cant, 1]));
+  return `<section class="card"><h2>Repuestos${T.editar ? '<button data-a="addRep">Agregar</button>' : ''}</h2>${R.map(x => `<div class="f"><span>SAP ${E(x[0])}</span><b>${E(x[1] || '')}${x[2] ? ', ' + E(x[2]) + ' un' : ''}${x[3] ? '<br><small class="mut">por enviar</small>' : ''}</b></div>`).join('') || '<p class="mut" style="margin:4px 0 12px">Sin repuestos registrados.</p>'}</section>`;
+}
+function rutaCard(r) {
+  const n = nRuta(r), x = r.ru; if (!n) return '';
+  return `<section class="card"><h2>Ruta ${E(n)}<button data-a="ruta" data-x="${E(n)}">Ver equipos</button></h2>${x ? [['ID', x[2]], ['Plan SAP', x[6]], ['Frecuencia', x[3]], ['Ubicación', x[5]]].filter(a => v(a[1])).map(a => `<div class="f"><span>${a[0]}</span><b>${E(a[1])}</b></div>`).join('') : ''}</section>`;
+}
+function banda(r) {
+  const a = num(dato(r, NORMAL[0])), b = num(dato(r, NORMAL[1])), t = esV(r) ? 'Apertura normal' : 'Medición normal', g = rango(r), u = dato(r, NORMAL[2]);
+  if (a === null || b === null) return T.editar ? `<button class="bn" data-a="banda"><span>${t}</span><em>Agregar</em></button>` : '';
+  const p = x => Math.max(0, Math.min(100, (x - g.a) / (g.b - g.a) * 100));
+  return `<button class="bn" data-a="banda" aria-label="${t}, ${dec(a)} a ${dec(b)} ${E(u)}"><span>${t}</span>${g ? `<span class="bar"><i style="left:min(${p(a)}%,calc(100% - 6px));width:${p(b) - p(a)}%"></i></span>` : ''}<b>${dec(a)} a ${dec(b)} <small>${E(u)}</small></b></button>`;
+}
+const idCarpeta = r => (dato(r, 'Link').match(/folders\x2f([\w-]+)/) || [])[1] || '';
+const urlCarpeta = id => 'https:\/\/drive.google.com/drive/folders/' + id;
+function ficha() {
+  const r = X[S.id]; if (!r) return cabeza('') + '<div class="nada">Ese equipo ya no está en la planilla.</div>';
+  const val = esV(r), id = idCarpeta(r), D = DOC[id] || {}, n = nRuta(r), tam = [vale(dato(r, 'Diámetro')) || vale(dato(r, 'Tamaño')), vale(dato(r, 'Clase / presión'))].filter(Boolean).join(', ');
+  const tipo = val ? (r.sv ? 'Válvula on/off' : 'Válvula de control') : r.f[1] === 'Otros' ? 'Instrumento' : r.f[1], srv = dato(r, 'Servicio');
+  const pen = COLA.filter(q => clave(q.tag) === r.k), mal = pen.some(q => q.conf || q.err);
+  const lk = (u, i, t) => u ? `<a href="${E(u)}" target="_blank" rel="noopener">${I(i)}${t}</a>` : `<a aria-disabled="true" style="opacity:.4">${I(i)}${t}</a>`;
+  const c = S.tab === 0 ? banda(r) + `<div class="sec">${val ? sec('cuerpo', r) + sec('act', r) : sec('sensor', r) + sec('transm', r)}${lazo(r)}${repuestos(r)}${rutaCard(r)}</div>`
+    : S.tab === 1 ? `<div class="sec">${val ? sec('vf1', r) + sec('vf2', r) : sec('fis1', r) + sec('fis2', r) + sec('fis3', r)}</div>`
+    : `<div class="sec"><section class="card"><h2>${val ? 'Prueba de carrera' : 'Calibración'}${id ? `<a class="a" style="font-size:16px" href="${E(D.calibracion || urlCarpeta(id))}" target="_blank" rel="noopener">Abrir carpeta</a>` : ''}</h2><p class="mut" style="margin:4px 0 12px">Todavía no hay un registro conectado. Los certificados están en la carpeta de Drive.</p></section></div>`;
+  return cabeza('') + (pen.length ? `<button class="aviso ${mal ? 'mal' : ''}" data-a="cola">${I(mal ? 'alerta' : 'nube')}<span>${mal ? 'Hay cambios que debes revisar' : pen.length === 1 ? '1 cambio por enviar' : pen.length + ' cambios por enviar'}</span></button>` : '') +
+    `<div class="cab"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div class="t">${E(r.t)}</div>${T.editar ? '<button data-a="edita" data-x="cab" style="min-height:44px;font-weight:700;font-size:16px">Editar</button>' : ''}</div><p>${E(r.d || 'Sin descripción')}</p>${srv && srv !== r.d ? `<p style="font-size:16px">Servicio: ${E(srv)}</p>` : ''}<div class="r"><span class="m">${tipo}</span>${[val ? tam : rangoTxt(r), val ? dato(r, 'Tipo') : '', n ? 'Ruta ' + n : ''].filter(vale).map(x => `<span>${E(x)}</span>`).join('')}</div>${dato(r, 'Ubicación') ? `<div class="ub">${I('pin')}${E(dato(r, 'Ubicación'))}</div>` : ''}</div>
+    <div class="acc">${lk(id && (D.datasheet || urlCarpeta(id)), 'doc', 'Datasheet')}${lk(id && urlCarpeta(id), 'carp', 'Carpeta')}${n ? `<button data-a="ruta" data-x="${E(n)}">${I('ruta')}Ruta</button>` : `<a aria-disabled="true" style="opacity:.4">${I('ruta')}Ruta</a>`}</div>
+    <div class="tabs" role="tablist">${['Datos', 'Físico', 'Mantención'].map((t, i) => `<button role="tab" aria-selected="${S.tab === i}" class="${S.tab === i ? 'on' : ''}" data-a="tab" data-x="${i}">${t}</button>`).join('')}</div>${c}`;
+}
+async function traeDocs(r) {
+  const id = idCarpeta(r); if (!id || DOC[id]) return;
+  try { DOC[id] = await api('getDocs', id); await pone('docs', DOC); if (S.v === 'ficha' && S.id === r.k && !$('.velo')) draw(); } catch (e) {}
+}
+
+// ---------- Pantallas ----------
+let S = { v: 'ini', q: '', f: '', ru: '', id: null, tab: 0 }, PILA = [], ver = 60;
+const cabeza = t => `<div class="top"><button class="ib" data-a="vuelve" aria-label="Volver">${I('atras')}</button>${t ? `<h1 style="font-size:28px;flex:1;margin-left:14px">${t}</h1>` : `<button class="ib" data-a="aj" aria-label="Ajustes">${I('eng')}</button>`}</div>`;
+function busca() {
+  const q = pl(S.q).split(/\s+/).filter(Boolean), k = clave(S.q), o = [];
+  for (const r of L) { if (S.f && r.f[1] !== S.f || S.ru && nRuta(r) !== S.ru) continue; if (q.every(x => r.b.includes(x)) || k.length > 2 && r.k.includes(k)) o.push(r); }
+  if (k) o.sort((a, b) => (b.k.startsWith(k) - a.k.startsWith(k)) || (b.k.includes(k) - a.k.includes(k)));
+  return o;
+}
+function marca(t) { const q = S.q.trim().toUpperCase(), i = q ? t.toUpperCase().indexOf(q) : -1; return i < 0 ? E(t) : E(t.slice(0, i)) + '<mark>' + E(t.slice(i, i + q.length)) + '</mark>' + E(t.slice(i + q.length)); }
+const it = r => `<button class="it" data-a="abre" data-x="${r.k}"><span class="c">${I(r.f[0])}</span><div><b>${marca(r.t)}</b><p>${E(r.d || 'Sin descripción')}</p><p>${E([dato(r, 'Ubicación'), rangoTxt(r)].filter(vale).join(', ')) || '&nbsp;'}</p></div></button>`;
+const hace = t => { if (!t) return 'nunca'; const d = new Date(t), h = d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hour12: false }); return d.toDateString() === new Date().toDateString() ? 'hoy a las ' + h : d.toLocaleDateString('es-CL', { day: 'numeric', month: 'short' }) + ' a las ' + h; };
+const estado = () => bajando ? 'Actualizando' : falla === 'red' ? 'Sin conexión' : falla ? 'Revisar' : 'Al día';
+function avisoCola() {
+  const m = COLA.filter(q => q.conf || q.err).length, n = COLA.length; if (!n) return '';
+  return `<button class="aviso ${m ? 'mal' : ''}" data-a="cola">${I(m ? 'alerta' : 'nube')}<span>${m ? (m === 1 ? '1 cambio por revisar' : m + ' cambios por revisar') : (n === 1 ? '1 cambio por enviar' : n + ' cambios por enviar')}</span></button>`;
+}
+function lista() {
+  if (!T) return `<div class="nada">${bajando ? 'Bajando los equipos por primera vez. Puede tardar unos segundos.' : 'No se pudieron bajar los equipos.<button class="btn" data-a="sync">Reintentar</button>'}</div>`;
+  if (!S.q && !S.f && !S.ru) return `<div class="hero"><div><b>${mil(L.length)}</b><span>equipos en este ${GAS ? 'navegador' : 'dispositivo'}</span></div><button class="ok" data-a="sync" id="est">${estado()}</button></div>${avisoCola()}<div class="fam">${FAM.slice(0, 6).map(f => `<button data-a="fam" data-x="${f[1]}">${I(f[0])}<b>${f[1]}</b><small>${L.filter(r => r.f === f).length}</small></button>`).join('')}</div>${REC.filter(k => X[k]).length ? `<h2>Recientes</h2><div class="lis">${REC.map(k => X[k]).filter(Boolean).map(it).join('')}</div>` : '<p class="mut">Los equipos que abras quedarán aquí.</p>'}`;
+  const o = busca();
+  return `<div class="chips">${S.ru ? `<button class="chip on" data-a="ruta" data-x="">Ruta ${E(S.ru)} ✕</button>` : ''}<button class="chip ${S.f ? '' : 'on'}" data-a="fam" data-x="">Todos</button>${FAM.map(f => `<button class="chip ${S.f === f[1] ? 'on' : ''}" data-a="fam" data-x="${f[1]}">${f[1]}</button>`).join('')}</div><p class="mut" style="margin:0 0 10px" role="status">${mil(o.length)} ${o.length === 1 ? 'equipo' : 'equipos'}</p><div class="lis">${o.slice(0, ver).map(it).join('')}</div>${o.length > ver ? `<button class="btn s" data-a="mas">Ver más</button>` : ''}${o.length ? '' : '<div class="nada">No hay equipos con esa búsqueda.</div>'}`;
+}
+const TM = [['arauco', 'Arauco'], ['naranjo', 'Naranjo'], ['azul', 'Azul'], ['bosque', 'Bosque'], ['ciruela', 'Ciruela'], ['grafito', 'Grafito']];
+let C = { t: 'arauco', m: 'auto', l: 'n', a: '30' }; try { Object.assign(C, JSON.parse(ls('ins_aj') || '{}')); } catch (e) {}
+const osc = matchMedia('(prefers-color-scheme:dark)');
+function aplica() { const h = document.documentElement; h.dataset.t = C.t; h.classList.toggle('dark', C.m === 'o' || C.m === 'auto' && osc.matches); $('#app').classList.toggle('gr', C.l === 'g'); const m = $('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).backgroundColor; }
+osc.addEventListener('change', aplica);
+const sg = (k, o) => `<div class="sg">${o.map(([x, n]) => `<button class="${C[k] === x ? 'on' : ''}" aria-pressed="${C[k] === x}" data-a="pon" data-k="${k}" data-x="${x}">${n}</button>`).join('')}</div>`;
+function ajustes() {
+  return `<div class="ajs">${cabeza('Ajustes')}<section class="set"><h2>Apariencia</h2>${sg('m', [['c', 'Clara'], ['o', 'Oscura'], ['auto', 'Automática']])}<h2>Tema</h2><div class="tm">${TM.map(([k, n]) => `<button class="${C.t === k ? 'on' : ''}" aria-pressed="${C.t === k}" data-a="pon" data-k="t" data-x="${k}"><span class="m" data-t="${k}"></span>${n}</button>`).join('')}</div><h2>Tamaño de letra</h2>${sg('l', [['n', 'Normal'], ['g', 'Más grande']])}</section>
+  <section class="set"><h2>Datos</h2><button class="fi" data-a="sync"><div><b>${mil(L.length)} equipos guardados</b><small>Revisados ${hace(hora)}</small></div><em>${bajando ? 'Actualizando' : 'Actualizar'}</em></button>${falla && falla !== 'red' ? `<div class="falta">${E(falla)}</div>` : ''}<h2 style="margin-top:12px">Actualizar solo cada</h2>${sg('a', [['30', '30 min'], ['120', '2 horas'], ['no', 'Nunca']])}</section>
+  <section class="set"><h2>Conexión</h2><div class="fi"><div><b>Planilla</b><small>${E(T && T.libro || 'Sin datos todavía')}</small></div></div><button class="fi" data-a="cola"><div><b>Cambios por enviar</b><small>Lo que editas sin señal</small></div><em>${COLA.length}</em></button>${GAS || window.__mockApi ? '' : '<button class="fi" data-a="conex"><div><b>Dirección y clave</b><small>Conectar con otra planilla</small></div><em>Cambiar</em></button><button class="fi" data-a="salir"><div><b>Desconectar este dispositivo</b></div><em style="color:var(--or)">Salir</em></button>'}<div class="fi"><div><b>Versión</b></div><small>${VERSION}${GAS ? ' web' : ''}</small></div></section></div>`;
+}
+function cola() {
+  return `<div class="ajs">${cabeza('Cambios')}${COLA.map(q => {
+    const s = q.rep ? `Repuesto SAP ${E(q.rep.sap)}` : q.cambios.map(c => `${E(c.campo)}: ${E(c.despues || 'vacío')}`).join('<br>');
+    return `<section class="set"><h2 style="margin-bottom:4px">${E(q.tag)}</h2><p style="margin:0">${s}</p>${q.conf ? `<div class="falta" style="border:0;padding-bottom:0">Alguien ya lo había cambiado en la planilla.</div>${q.conf.map(c => `<div class="conf"><b>${E(c.campo)}</b><p>En la planilla: <b>${E(c.actual || 'vacío')}</b></p><p>Tú escribiste: <b>${E((q.cambios.find(x => x.campo === c.campo) || {}).despues || 'vacío')}</b></p></div>`).join('')}<button class="btn" data-a="mio" data-x="${q.id}">Usar lo que escribí</button><button class="btn s" style="background:var(--soft)" data-a="bota" data-x="${q.id}">Dejar lo de la planilla</button>`
+      : q.err ? `<div class="falta" style="border:0">${E(q.err)}</div><button class="btn" data-a="reint" data-x="${q.id}">Reintentar</button><button class="btn s" style="background:var(--soft)" data-a="bota" data-x="${q.id}">Descartar</button>` : `<p class="mut" style="margin:6px 0 0">Esperando conexión</p>`}</section>`;
+  }).join('') || '<div class="nada">No hay cambios por enviar.</div>'}</div>`;
+}
+function conexion() {
+  return `<div class="ajs">${T ? cabeza('Conexión') : '<div class="top"><h1>Instrumentos</h1></div>'}<section class="set"><h2>Conecta tu planilla</h2><p class="mut" style="margin:0">Se hace una sola vez en cada dispositivo.</p><label class="cam">Dirección de la API<textarea id="cu" rows="2" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="Termina en /exec">${E(ls('ins_url'))}</textarea></label><label class="cam">Clave<input id="ck" type="password" autocomplete="off" value=""></label><div class="err" id="ce" role="alert"></div><button class="btn" data-a="conecta">Conectar</button></section></div>`;
+}
+function draw() {
+  aplica(); const a = $('#app');
+  if (!conectada() || S.v === 'conex') { a.innerHTML = conexion(); return; }
+  if (S.v === 'ficha' && T) { a.innerHTML = ficha(); return; }
+  if (S.v === 'aj') { a.innerHTML = ajustes(); return; }
+  if (S.v === 'cola') { a.innerHTML = cola(); return; }
+  a.innerHTML = `${PILA.length ? cabeza(S.ru ? 'Ruta ' + E(S.ru) : 'Buscar') : `<div class="top"><h1>Instrumentos</h1><button class="ib" data-a="aj" aria-label="Ajustes">${I('eng')}</button></div>`}<div class="bus"><label class="q">${I('lupa')}<input id="q" type="search" enterkeyhint="search" placeholder="TAG, servicio o marca" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar" value="${E(S.q)}"><button class="ib" data-a="limpia" aria-label="Borrar" style="background:none;visibility:${S.q || S.f || S.ru ? 'visible' : 'hidden'}">${I('x')}</button></label></div><div id="l">${lista()}</div>`;
+}
+// Refresca sin cortar lo que se está escribiendo.
+function repinta() { if ($('.velo') || !conectada() || S.v === 'conex') return; if (S.v === 'ini' && $('#l')) $('#l').innerHTML = lista(); else { const y = scrollY; draw(); scrollTo(0, y); } }
+function pintaEstado() { const e = $('#est'); if (e) e.textContent = estado(); else if (S.v === 'aj' || !T) repinta(); }
+function va(o) {
+  PILA.push([{ ...S }, scrollY]); Object.assign(S, o); ver = 60;
+  if (!GAS) history.pushState({ n: PILA.length }, '');
+  draw(); scrollTo(0, 0);
+}
+function atras() { const p = PILA.pop(); if (!p) return; S = p[0]; draw(); scrollTo(0, p[1]); }
+const vuelve = () => { if (GAS) atras(); else history.back(); };
+let saltar = 0;
+addEventListener('popstate', () => { if (saltar) { saltar--; return; } if ($('.velo')) { quitaHoja(); return; } atras(); });
+function abre(k) { const r = X[k]; if (!r) return; REC = [k, ...REC.filter(x => x !== k)].slice(0, 8); pone('rec', REC); va({ v: 'ficha', id: k, tab: 0 }); traeDocs(r); }
+let tt = 0;
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2800); }
+
+// ---------- Hojas de edición ----------
+let ED = null;
+function hoja(t, sub, body, ok) {
+  document.body.insertAdjacentHTML('beforeend', `<div class="velo"><div class="hoja" role="dialog" aria-modal="true" aria-label="${E(t)}"><h2>${E(t)}</h2>${sub ? `<p class="mut" style="margin:0">${E(sub)}</p>` : ''}${body}<div class="err" id="be" role="alert"></div><button class="btn" data-a="ok">${ok || 'Guardar'}</button><button class="btn s" data-a="cierra">Cancelar</button></div></div>`);
+  document.body.style.overflow = 'hidden'; if (!GAS) history.pushState({ h: 1 }, '');
+  document.querySelectorAll('.hoja textarea').forEach(crece);
+}
+const crece = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; };
+function quitaHoja() { const w = $('.velo'); if (w) w.remove(); document.body.style.overflow = ''; ED = null; repinta(); }
+function cierra() { if (!GAS) { saltar++; history.back(); } quitaHoja(); }
+function campo(l, c, o, x, n, ph) {
+  if (o) { const ops = OP[o].slice(); if (x && x !== 'N/A' && !ops.includes(x)) ops.unshift(x); return `<label class="cam">${E(l)}<select data-h="${E(c)}"><option value="">Sin dato</option>${ops.map(q => `<option ${q === x ? 'selected' : ''}>${E(q)}</option>`).join('')}<option value="N/A" ${x === 'N/A' ? 'selected' : ''}>No aplica</option></select></label>`; }
+  return `<label class="cam">${E(l)}<textarea rows="1" data-h="${E(c)}" ${n ? 'inputmode="decimal"' : ''} placeholder="${E(ph || '')}">${E(x)}</textarea></label>`;
+}
+function editar(id) {
+  const r = X[S.id], [t, cs] = SEC[id]; ED = { tag: r.t };
+  let h = cs.map(([l, c, o, n, fb]) => campo(l, c, o, crudo(r, c), n === 'n', c === 'Rango' ? 'Por ejemplo 0-5000 L/MIN' : fb ? vale(dato(r, fb)) : '')).join('');
+  if (id === 'lazo') h += SEN.map((s, i) => `<div class="gt">${i ? s : esV(r) ? 'Comando' : 'Medición'}</div>${campo('Caja I/O', s + ' – Caja', 0, crudo(r, s + ' – Caja'))}<div class="par">${campo('Módulo', s + ' – Mód', 0, crudo(r, s + ' – Mód'), 1)}${campo('Canal', s + ' – Canal', 0, crudo(r, s + ' – Canal'), 1)}</div>`).join('');
+  hoja(t, r.t + '. Escribe N/A si el dato no aplica.', h);
+  ED.fin = () => { const cs = leeCampos(r); if (cs.length) return manda(r, cs); cierra(); };
+}
+function leeCampos(r) {
+  const o = [];
+  document.querySelectorAll('.hoja [data-h]').forEach(e => { const c = e.dataset.h, a = crudo(r, c), b = e.value.trim().replace(/\s*\n\s*/g, ' '); if (a !== b) o.push({ campo: c, antes: a, despues: b }); });
+  return o;
+}
+function manda(r, cs) { cierra(); encola({ tag: r.t, cambios: cs }); toast(cs.length === 1 ? 'Cambio guardado' : cs.length + ' cambios guardados'); }
+function hojaBanda() {
+  if (!T.editar) return; const r = X[S.id], g = rango(r), a = crudo(r, NORMAL[0]), u = crudo(r, NORMAL[2]) || (g ? g.u : '');
+  ED = {}; hoja('Banda normal', r.t + (g ? `. Rango completo: ${dec(g.a)} a ${dec(g.b)} ${g.u}` : '. Sin rango cargado'), `<div class="dos">${[['Desde', 0], ['Hasta', 1], ['Unidad', 2]].map(([l, i]) => `<label class="cam">${l}<input id="b${i}" autocomplete="off" value="${E(i === 2 ? u : crudo(r, NORMAL[i]))}"></label>`).join('')}</div><label class="cam">Comentario<textarea id="b3" rows="1" placeholder="Opcional">${E(crudo(r, NORMAL[3]))}</textarea></label>${a ? '<button class="btn s" style="color:var(--or)" data-a="sinBanda">Quitar la banda</button>' : ''}`);
+  ED.fin = quita => {
+    const w = quita === 1 ? ['', '', '', ''] : [0, 1, 2, 3].map(i => $('#b' + i).value.trim()), x = num(w[0]), y = num(w[1]), e = t => { $('#be').textContent = t; };
+    if (quita !== 1) {
+      if (x === null || y === null) return e('Escribe los dos valores, solo con números.');
+      if (x >= y) return e('"Desde" debe ser menor que "Hasta".');
+      if (g && (x < g.a || y > g.b) && pl(w[2]) === pl(g.u)) return e(`Queda fuera del rango, que va de ${dec(g.a)} a ${dec(g.b)}.`);
+      w[0] = dec(x); w[1] = dec(y);
+    }
+    const cs = NORMAL.map((c, i) => ({ campo: c, antes: crudo(r, c), despues: w[i] })).filter(c => c.antes !== c.despues);
+    if (cs.length) manda(r, cs); else cierra();
+  };
+}
+function hojaRep() {
+  const r = X[S.id]; ED = {};
+  hoja('Agregar repuesto', r.t, `<label class="cam">Código SAP<input id="r1" inputmode="numeric" autocomplete="off"></label><label class="cam">Descripción<textarea id="r2" rows="1"></textarea></label><label class="cam">Cantidad<input id="r3" inputmode="numeric" autocomplete="off"></label>`, 'Agregar');
+  ED.fin = () => { const sap = $('#r1').value.trim(); if (!sap) { $('#be').textContent = 'Falta el código SAP.'; return; } const q = { tag: r.t, rep: { sap, desc: $('#r2').value.trim(), cant: $('#r3').value.trim() } }; cierra(); encola(q); toast('Repuesto agregado'); };
+}
+async function bota(id) {
+  const q = COLA.find(x => x.id === id); COLA = COLA.filter(x => x !== q); await guardaCola();
+  if (q && q.cambios && !q.conf) { q.cambios.forEach(c => aplicaLocal(q.tag, [{ campo: c.campo, despues: c.antes }], 1)); await guardaDatos(); }
+  repinta(); envia();
+}
+const A = {
+  abre, vuelve, aj() { va({ v: 'aj' }); }, tab(x) { S.tab = +x; draw(); }, fam(x) { S.f = x; ver = 60; draw(); scrollTo(0, 0); },
+  ruta(x) { if (S.v !== 'ini') va({ v: 'ini', q: '', f: '', ru: x }); else { S.ru = x; draw(); } }, limpia() { S.q = S.f = S.ru = ''; draw(); }, mas() { ver += 100; repinta(); },
+  sync() { baja(2).then(envia); }, cola() { va({ v: 'cola' }); }, pon(x, b) { C[b.dataset.k] = x; ls('ins_aj', JSON.stringify(C)); const y = scrollY; draw(); scrollTo(0, y); },
+  edita: editar, banda: hojaBanda, addRep: hojaRep, ok() { if (ED && ED.fin) ED.fin(); }, sinBanda() { ED.fin(1); }, cierra, bota,
+  mio(id) { const q = COLA.find(x => x.id === id); q.cambios.forEach(c => { const k = q.conf.find(y => y.campo === c.campo); if (k) c.antes = k.actual; }); q.conf = null; aplicaLocal(q.tag, q.cambios, 1); guardaCola(); repinta(); envia(); },
+  reint(id) { COLA.find(x => x.id === id).err = null; guardaCola(); repinta(); envia(); },
+  conex() { va({ v: 'conex' }); },
+  salir() { ED = {}; hoja('¿Desconectar este dispositivo?', '', `<p>Se borran los equipos guardados aquí.${COLA.length ? ` <b>Se pierden ${COLA.length} cambios que aún no se envían.</b>` : ''} La planilla no se toca.</p>`, 'Desconectar'); ED.fin = async () => { cierra(); ls('ins_url', null); ls('ins_key', null); COLA = []; REC = []; T = null; L = []; X = {}; for (const k of ['datos', 'cola', 'rec', 'docs']) await pone(k, null); S = { v: 'ini', q: '', f: '', ru: '', id: null, tab: 0 }; draw(); }; },
+  async conecta(x, b) {
+    const u = $('#cu').value.trim(), k = $('#ck').value.trim(), e = $('#ce');
+    if (!/^https:\/\/script\.google\.com\/.*\/exec$/.test(u)) { e.textContent = 'La dirección debe terminar en /exec.'; return; }
+    if (!k) { e.textContent = 'Falta la clave.'; return; }
+    const v0 = [ls('ins_url'), ls('ins_key')]; ls('ins_url', u); ls('ins_key', k); b.disabled = true; b.textContent = 'Conectando'; e.textContent = '';
+    try { const d = await api('getTodo', ''); if (v0[0] && v0[0] !== u) { COLA = []; REC = []; DOC = {}; await guardaCola(); } monta(d); hora = Date.now(); falla = ''; await guardaDatos(); if (S.v === 'conex') vuelve(); else draw(); toast('Conectado'); }
+    catch (x) { ls('ins_url', v0[0] || null); ls('ins_key', v0[1] || null); b.disabled = false; b.textContent = 'Conectar'; e.textContent = x.red ? 'No se pudo conectar. Revisa la dirección y tu conexión.' : x.message; }
+  }
+};
+document.addEventListener('click', e => { if (e.target.classList.contains('velo')) return cierra(); const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset.x, b); });
+document.addEventListener('input', e => {
+  const t = e.target; if (t.tagName === 'TEXTAREA') crece(t);
+  if (t.id !== 'q') { const x = $('#be'); if (x) x.textContent = ''; return; }
+  S.q = t.value; ver = 60; $('#l').innerHTML = lista(); $('[data-a=limpia]').style.visibility = S.q || S.f || S.ru ? 'visible' : 'hidden';
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('.velo')) cierra();
+  if (e.key === 'Enter' && e.target.id === 'q') { const b = $('#l .it'); if (b && S.q) { e.target.blur(); abre(b.dataset.x); } }
+  if (e.key === 'Enter' && e.target.closest('.hoja') && /INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); A.ok(); }
+});
+function revisa() { if (document.hidden) return; envia(); if (C.a !== 'no' && Date.now() - hora > C.a * 6e4) baja(); }
+addEventListener('online', () => { falla = ''; revisa(); envia(); repinta(); }); document.addEventListener('visibilitychange', revisa); setInterval(revisa, 60000);
+
+(async () => {
+  aplica(); await abreBd();
+  const [d, c, r, o] = [await lee('datos'), await lee('cola'), await lee('rec'), await lee('docs')];
+  COLA = c || []; REC = r || []; DOC = o || {};
+  if (d && d.T && conectada()) { hora = d.hora; monta(d.T); }
+  const t = clave(new URLSearchParams(location.search).get('tag'));
+  if (!GAS) history.replaceState({ n: 0 }, '', location.pathname);
+  draw(); if (t && X[t]) abre(t);
+  if (conectada()) { await baja(); await envia(); }
+})();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
