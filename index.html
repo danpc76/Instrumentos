@@ -107,7 +107,7 @@ function indexa(r) {
   const k = clave(r[0]), f = (k.replace(/^\d+/, '').match(/^[A-Z]+/) || [''])[0];
   r.t = r[0]; r.k = k; r.f = FAM.find(x => x[2].test(f)) || FAM[7]; r.sv = /SV/.test(f); r.ru = RU[k] || null;
   r.d = v(r.ru && r.ru[4]) || dato(r, 'Servicio');
-  r.b = pl([r.t, k, dato(r, 'Servicio'), r.d, 'Marca Modelo|Sensor marca|Sensor modelo|Transm. marca|Transm. modelo'.split('|').map(c => dato(r, c)).join(' '), dato(r, 'Marca'), dato(r, 'Modelo'), dato(r, 'Ubicación'), dato(r, 'Tipo'), dato(r, 'Sensor tipo'), 'ruta ' + nRuta(r)].join(' '));
+  r.b = pl([r.t, k, dato(r, 'Servicio'), r.d, 'Marca Modelo|Sensor marca|Sensor modelo|Transm. marca|Transm. modelo'.split('|').map(c => dato(r, c)).join(' '), dato(r, 'Marca'), dato(r, 'Modelo'), dato(r, 'Válv. actuador marca'), dato(r, 'Válv. actuador'), dato(r, 'Ubicación'), dato(r, 'Tipo'), dato(r, 'Sensor tipo'), 'ruta ' + nRuta(r)].join(' '));
 }
 const nRuta = r => String(r.ru ? r.ru[1] : dato(r, 'NRUTA')).replace(/\D+/g, '');
 function monta(d) {
@@ -177,7 +177,7 @@ const SEC = {
   fis2: ['Material y montaje', [['Material sensor', 'Material cuerpo/sensor'], ['Orientación', 'Orientación', 'orient'], ['Sentido de flujo', 'Sentido de flujo', 'flujo']]],
   fis3: ['Datos de proceso', [['Producto', 'Producto'], ['Temperatura (°C)', 'Temperatura proceso (°C)', 0, 'n'], ['Presión', 'Presión proceso'], ['Flujo normal', 'Flujo normal']]],
   cuerpo: ['Cuerpo', [['Marca', 'Marca'], ['Modelo', 'Modelo'], ['N° serie', 'N_Serie'], ['Tipo', 'Tipo'], ['Diámetro', 'Diámetro', 0, 0, 'Tamaño'], ['Clase', 'Clase / presión']]],
-  act: ['Actuador y posicionador', [['Falla segura', 'Válv. falla segura', 'falla'], ['Actuador', 'Válv. actuador'], ['Acción', 'Válv. acción', 'accion'], ['Posicionador', 'Válv. posicionador'], ['Aire instrumentos', 'Válv. aire instrumentos']]],
+  act: ['Actuador y posicionador', [['Falla segura', 'Válv. falla segura', 'falla'], ['Marca actuador', 'Válv. actuador marca'], ['Modelo actuador', 'Válv. actuador'], ['Acción', 'Válv. acción', 'accion'], ['Posicionador', 'Válv. posicionador'], ['Aire instrumentos', 'Válv. aire instrumentos']]],
   vf1: ['Conexión y material', [['Conexión', 'Tipo conexión', 'conex'], ['Norma', 'Norma conexión', 'norma'], ['Material cuerpo', 'Material cuerpo/sensor'], ['Asiento', 'Válv. asiento'], ['Cv', 'Válv. Cv', 0, 'n']]],
   vf2: ['Accesorios', [['Carrera', 'Válv. carrera', 'carrera'], ['Fin de carrera', 'Válv. fin de carrera', 'fin'], ['Solenoide', 'Válv. solenoide', 'sino'], ['Restrictor', 'Válv. restrictor', 'sino']]]
 };
