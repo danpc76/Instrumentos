@@ -62,7 +62,7 @@ h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}.it{display:flex;gap:14p
 #res{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:18px;padding:14px 16px;font:500 17px/1.45 Fig,system-ui,sans-serif;margin:12px 0}
 @media(min-width:900px){.pie{max-width:560px;margin:auto}}
 .sap em.or{color:var(--or)}
-.v3{display:flex;align-items:center;justify-content:center;min-height:50px;margin:10px 0 12px;border-radius:25px;background:var(--soft);color:var(--txt);font-weight:700;font-size:17px;text-decoration:none}
+.v3{display:flex;align-items:center;justify-content:center;min-height:50px;margin:10px 0 12px;border-radius:25px;background:var(--soft);color:var(--txt);font-weight:700;font-size:17px;text-decoration:none}.apq{margin:0 0 12px;background:var(--deep);color:#fff}
 
 </style>
 </head>
@@ -285,7 +285,7 @@ document.addEventListener('input', e => {
   const t = e.target; if (t.id === 'cq') { S.cq = t.value; ver = 60; $('#cl').innerHTML = catL(); } else if (ED && ED.g && /^g-/.test(t.id)) ED.g[t.id.slice(2)] = t.value;
 });
 
-const VERSION = '1.3';
+const VERSION = '1.4';
 // La misma pantalla sirve para la APK (API con clave) y para la web de Apps Script (google.script.run).
 const GAS = typeof google !== 'undefined' && !!(google.script && google.script.run);
 const $ = s => document.querySelector(s);
@@ -476,6 +476,8 @@ function banda(r) {
 }
 // Abre en la app Válvulas el modelo que corresponde a este equipo. Sin dibujo para ese modelo, no hay botón.
 const en3d = (r, p) => GAS || !mapaV(c => dato(r, c))[p === 'cuerpo' ? 0 : 1] ? '' : `<a class="v3" data-a="v3" href="../valvulas/?tag=${r.k}&p=${p}&de=ins">Ver en 3D y repuestos</a>`;
+// Equipos especiales (analizadores y otros) con aplicación propia: el enlace va en la columna «App del equipo».
+const appEq = r => { const u = dato(r, 'App del equipo'); return /^https:\x2f\x2f[^\s"'<>]+$/i.test(u) ? `<a class="v3 apq" href="${E(u)}" target="_blank" rel="noopener">Ver en 3D, repuestos y fallas</a>` : ''; };
 const idCarpeta = r => (dato(r, 'Link').match(/folders\x2f([\w-]+)/) || [])[1] || '';
 const urlCarpeta = id => 'https:\/\/drive.google.com/drive/folders/' + id;
 function ficha() {
@@ -490,7 +492,7 @@ function ficha() {
   return cabeza('') + (pen.length ? `<button class="aviso ${mal ? 'mal' : ''}" data-a="cola">${I(mal ? 'alerta' : 'nube')}<span>${mal ? 'Hay cambios que debes revisar' : pen.length === 1 ? '1 cambio por enviar' : pen.length + ' cambios por enviar'}</span></button>` : '') +
     `<div class="cab"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div class="t">${E(r.t)}</div>${T.editar ? '<button data-a="edita" data-x="cab" style="min-height:44px;font-weight:700;font-size:16px">Editar</button>' : ''}</div><p>${E(r.d || 'Sin descripción')}</p>${srv && srv !== r.d ? `<p style="font-size:16px">Servicio: ${E(srv)}</p>` : ''}<div class="r"><span class="m">${tipo}</span>${[val ? dato(r, 'Marca') : rangoTxt(r), val ? tam : '', val ? dato(r, 'Tipo') : '', n ? 'Ruta ' + n : ''].filter(vale).map(x => `<span>${E(x)}</span>`).join('')}</div>${dato(r, 'Ubicación') ? `<div class="ub">${I('pin')}${E(dato(r, 'Ubicación'))}</div>` : ''}</div>
     <div class="acc">${lk(id && (D.datasheet || urlCarpeta(id)), 'doc', 'Datasheet')}${lk(id && urlCarpeta(id), 'carp', 'Carpeta')}${n ? `<button data-a="ruta" data-x="${E(n)}">${I('ruta')}Ruta</button>` : `<a aria-disabled="true" style="opacity:.4">${I('ruta')}Ruta</a>`}</div>
-    <div class="tabs" role="tablist">${['Datos', 'Físico', 'Mantención'].map((t, i) => `<button role="tab" aria-selected="${S.tab === i}" class="${S.tab === i ? 'on' : ''}" data-a="tab" data-x="${i}">${t}</button>`).join('')}</div>${c}`;
+    ${appEq(r)}<div class="tabs" role="tablist">${['Datos', 'Físico', 'Mantención'].map((t, i) => `<button role="tab" aria-selected="${S.tab === i}" class="${S.tab === i ? 'on' : ''}" data-a="tab" data-x="${i}">${t}</button>`).join('')}</div>${c}`;
 }
 async function traeDocs(r) {
   const id = idCarpeta(r); if (!id || DOC[id]) return;
