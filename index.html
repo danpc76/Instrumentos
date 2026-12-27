@@ -26,7 +26,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stro
 .hero{background:var(--deep);color:#fff;border-radius:28px;padding:18px 20px;margin:4px 0 14px;display:flex;justify-content:space-between;align-items:center}.hero b{font-size:40px;letter-spacing:-.03em;line-height:1;display:block}.hero span{color:#ffffffd0;font-size:16px}.hero .ok{background:var(--lima);color:#23221A;border-radius:20px;padding:8px 14px;font-weight:700;font-size:16px}
 .fam{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}.fam button{background:var(--card);border-radius:22px;padding:13px 14px}.fam svg{color:var(--txt);width:28px;height:28px}.fam b{display:block;margin-top:6px;line-height:1.15;font-size:17px}.fam small{color:var(--mut);font-size:15px}
 h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}.it{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:12px 14px;margin-bottom:8px;width:100%}.it .c{width:46px;height:46px;border-radius:16px;background:var(--soft);color:var(--txt);display:grid;place-items:center;flex:none}.it div{min-width:0;flex:1}.it b{font-size:20px;letter-spacing:.01em;display:block;line-height:1.2}.it p{margin:0;color:var(--mut);font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}mark{background:var(--lima);color:#23221A;border-radius:4px}
-.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.chip{background:var(--card);border-radius:22px;padding:10px 16px;font-weight:600;font-size:16px;white-space:nowrap}.chip.on{background:var(--deep);color:#fff}
+.tps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tps button{flex:1 0 auto;min-width:calc(33.3% - 6px);max-width:100%;background:var(--card);border-radius:16px;padding:9px 12px;min-height:58px}.tps b{display:block;font-size:16px;line-height:1.2}.tps small{font-size:15px;color:var(--mut)}.tps .st{background:none;box-shadow:inset 0 0 0 1.5px var(--soft)}.tps .st b{color:var(--mut)}.tpc small{font-size:15px;font-weight:500;color:var(--mut);margin-left:3px}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.chip{background:var(--card);border-radius:22px;padding:10px 16px;font-weight:600;font-size:16px;white-space:nowrap}.chip.on{background:var(--deep);color:#fff}
 .cab{background:var(--deep);color:#fff;border-radius:28px;padding:18px 20px;margin-bottom:12px}.cab .t{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.cab p{margin:4px 0 0;color:#ffffffdd;line-height:1.3}.cab .ub{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:17px}.cab .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cab .r span{background:#ffffff1f;border-radius:16px;padding:6px 13px;font-weight:600;font-size:16px}.cab .r .m{background:var(--lima);color:#23221A}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:26px;padding:4px;margin-bottom:12px}.tabs button{text-align:center;height:46px;border-radius:23px;font-weight:650;font-size:16px}.tabs .on{background:var(--card)}
 .card{background:var(--card);border-radius:24px;padding:16px 18px 10px;margin-bottom:10px}.card h2{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.card h2 button{color:var(--txt);font-size:16px;font-weight:700;min-height:40px}.f{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}.f:first-of-type{border:0}.f span{color:var(--mut);font-size:16px;flex:none}.f b{font-weight:650;text-align:right;overflow-wrap:anywhere}.falta{color:var(--or);font-size:16px;padding:9px 0;border-top:1px solid var(--line)}
@@ -42,7 +42,7 @@ h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}.it{display:flex;gap:14p
 .btn:disabled{opacity:.5}.conf{background:var(--card);border-radius:20px;padding:14px 16px;margin-top:12px}.conf p{margin:4px 0}.a{color:var(--txt);font-weight:700}.fi em:empty{display:none}
 #app{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}.top{padding-top:env(safe-area-inset-top,0px)}h1,h2,h3{text-wrap:balance}
 .gira{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:900px){#app{max-width:1120px;padding:22px 32px 48px}.fam{grid-template-columns:repeat(6,1fr)}.lis,.sec{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.lis .it,.sec .card{margin:0}.it:hover,.fam button:hover,.chip:not(.on):hover{box-shadow:0 0 0 2px var(--txt)}.velo{align-items:center}.hoja{border-radius:28px;max-width:560px}.ajs{max-width:620px;margin:auto}}
+@media(min-width:900px){.tps button{min-width:130px}.tps button:hover{box-shadow:0 0 0 2px var(--txt)}#app{max-width:1120px;padding:22px 32px 48px}.fam{grid-template-columns:repeat(6,1fr)}.lis,.sec{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.lis .it,.sec .card{margin:0}.it:hover,.fam button:hover,.chip:not(.on):hover{box-shadow:0 0 0 2px var(--txt)}.velo{align-items:center}.hoja{border-radius:28px;max-width:560px}.ajs{max-width:620px;margin:auto}}
 .q input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}.bn .bar{min-width:0}.bn b{flex:none}
 @media(min-width:900px){.lis,.sec{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -285,7 +285,7 @@ document.addEventListener('input', e => {
   const t = e.target; if (t.id === 'cq') { S.cq = t.value; ver = 60; $('#cl').innerHTML = catL(); } else if (ED && ED.g && /^g-/.test(t.id)) ED.g[t.id.slice(2)] = t.value;
 });
 
-const VERSION = '1.5';
+const VERSION = '1.6';
 // La misma pantalla sirve para la APK (API con clave) y para la web de Apps Script (google.script.run).
 const GAS = typeof google !== 'undefined' && !!(google.script && google.script.run);
 const $ = s => document.querySelector(s);
@@ -341,6 +341,16 @@ function indexa(r) {
   r.t = r[0]; r.k = k; r.f = FAM.find(x => x[2].test(f)) || FAM[7]; r.sv = /SV/.test(f); r.ru = RU[k] || null;
   r.d = v(r.ru && r.ru[4]) || dato(r, 'Servicio');
   r.b = pl([r.t, k, dato(r, 'Servicio'), r.d, 'Marca Modelo|Sensor marca|Sensor modelo|Transm. marca|Transm. modelo'.split('|').map(c => dato(r, c)).join(' '), dato(r, 'Marca'), dato(r, 'Modelo'), dato(r, 'Válv. actuador marca'), dato(r, 'Válv. actuador'), dato(r, 'Ubicación'), dato(r, 'Tipo'), dato(r, 'Sensor tipo'), 'ruta ' + nRuta(r)].join(' '));
+}
+// Subclase de cada familia. Sale de la columna Tipo; en presión y switches, de las letras del TAG.
+const TIPOS = { magnetico: 'Magnético', ultrasonico: 'Ultrasónico', masico: 'Másico', diferencial: 'Presión diferencial', radar: 'Radar', torque: 'Torque', radiactivo: 'Radiactivo', 'segmento bola': 'Segmento de bola', 'bola segmentada': 'Segmento de bola', bola: 'Bola', mariposa: 'Mariposa', globo: 'Globo', 'globo rotatorio': 'Globo rotatorio', cuchillo: 'Cuchillo', toroidal: 'Toroidal', ph: 'pH', inmersion: 'Inmersión', optico: 'Óptico', rotatorio: 'Rotatorio', contacto: 'Contacto', conductividad: 'Conductividad', paleta: 'Paleta', refractometro: 'Refractómetro', paramagnetico: 'Paramagnético', rf: 'Radiofrecuencia', rtd: 'RTD', 'celda carga': 'Celda de carga', inductivo: 'Inductivo' };
+const SINT = 'Sin tipo';
+function tipoDe(r) {
+  const l = (r.k.replace(/^\d+/, '').match(/^[A-Z]+/) || [''])[0], f = r.f[1];
+  if (f === 'Presión') return /^PD/.test(l) ? 'Diferencial' : 'Manométrica o absoluta';
+  if (f === 'Switches') return /^PD/.test(l) ? 'Presión diferencial' : { P: 'Presión', L: 'Nivel', T: 'Temperatura', S: 'Velocidad', F: 'Flujo', Z: 'Posición' }[l[0]] || SINT;
+  const t = (esV(r) ? '' : vale(dato(r, 'Sensor tipo'))) || vale(dato(r, 'Tipo')); if (!t) return SINT;
+  return TIPOS[pl(t).replace(/\s+/g, ' ').trim()] || t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
 }
 const nRuta = r => String(r.ru ? r.ru[1] : dato(r, 'NRUTA')).replace(/\D+/g, '');
 function monta(d) {
@@ -519,8 +529,17 @@ function avisoCola() {
 function lista() {
   if (!T) return `<div class="nada">${bajando ? 'Bajando los equipos por primera vez. Puede tardar unos segundos.' : 'No se pudieron bajar los equipos.<button class="btn" data-a="sync">Reintentar</button>'}</div>`;
   if (!S.q && !S.f && !S.ru) return `<div class="hero"><div><b>${mil(L.length)}</b><span>equipos en este ${GAS ? 'navegador' : 'dispositivo'}</span></div><button class="ok" data-a="sync" id="est">${estado()}</button></div>${avisoCola()}<div class="fam">${FAM.slice(0, 6).map(f => `<button data-a="fam" data-x="${f[1]}">${I(f[0])}<b>${f[1]}</b><small>${L.filter(r => r.f === f).length}</small></button>`).join('')}</div>${REC.filter(k => X[k]).length ? `<h2>Recientes</h2><div class="lis">${REC.map(k => X[k]).filter(Boolean).map(it).join('')}</div>` : '<p class="mut">Los equipos que abras quedarán aquí.</p>'}`;
-  const o = busca(), dos = S.f === 'Válvulas' && !S.q && !S.ru ? `<div class="dosb ti"><button data-a="aEst">${I('graf')}<b>Estadística de fallas</b><small>Todas las válvulas</small></button><button data-a="aCat">${I('caja')}<b>Buscar repuestos</b><small>Por modelo o SAP</small></button></div>` : '';
-  return `<div class="chips">${S.ru ? `<button class="chip on" data-a="ruta" data-x="">Ruta ${E(S.ru)} ✕</button>` : ''}<button class="chip ${S.f ? '' : 'on'}" data-a="fam" data-x="">Todos</button>${FAM.map(f => `<button class="chip ${S.f === f[1] ? 'on' : ''}" data-a="fam" data-x="${f[1]}">${f[1]}</button>`).join('')}</div>${dos}<p class="mut" style="margin:0 0 10px" role="status">${mil(o.length)} ${o.length === 1 ? 'equipo' : 'equipos'}</p><div class="lis">${o.slice(0, ver).map(it).join('')}</div>${o.length > ver ? `<button class="btn s" data-a="mas">Ver más</button>` : ''}${o.length ? '' : '<div class="nada">No hay equipos con esa búsqueda.</div>'}`;
+  let o = busca(), tp = '';
+  if (S.f) {
+    const c = {}; o.forEach(r => { const t = tipoDe(r); c[t] = (c[t] || 0) + 1; });
+    const ks = Object.keys(c).sort((a, b) => (a === SINT) - (b === SINT) || c[b] - c[a] || a.localeCompare(b));
+    if (S.tp && c[S.tp]) {
+      o = o.filter(r => tipoDe(r) === S.tp);
+      tp = `<div class="chips tpc"><button class="chip on" data-a="tipo" data-x="" aria-label="Quitar el filtro ${E(S.tp)}">${E(S.tp)} ✕</button>${ks.filter(k => k !== S.tp).map(k => `<button class="chip" data-a="tipo" data-x="${E(k)}">${E(k)} <small>${c[k]}</small></button>`).join('')}</div>`;
+    } else if (ks.length > 1) tp = `<div class="tps">${ks.map(k => `<button class="${k === SINT ? 'st' : ''}" data-a="tipo" data-x="${E(k)}"><b>${E(k)}</b><small>${c[k]}</small></button>`).join('')}</div>`;
+  }
+  const dos = S.f === 'Válvulas' && !S.q && !S.ru && !S.tp ? `<div class="dosb ti"><button data-a="aEst">${I('graf')}<b>Estadística de fallas</b><small>Todas las válvulas</small></button><button data-a="aCat">${I('caja')}<b>Buscar repuestos</b><small>Por modelo o SAP</small></button></div>` : '';
+  return `<div class="chips">${S.ru ? `<button class="chip on" data-a="ruta" data-x="">Ruta ${E(S.ru)} ✕</button>` : ''}<button class="chip ${S.f ? '' : 'on'}" data-a="fam" data-x="">Todos</button>${FAM.map(f => `<button class="chip ${S.f === f[1] ? 'on' : ''}" data-a="fam" data-x="${f[1]}">${f[1]}</button>`).join('')}</div>${tp}${dos}<p class="mut" style="margin:0 0 10px" role="status">${mil(o.length)} ${o.length === 1 ? 'equipo' : 'equipos'}</p><div class="lis">${o.slice(0, ver).map(it).join('')}</div>${o.length > ver ? `<button class="btn s" data-a="mas">Ver más</button>` : ''}${o.length ? '' : '<div class="nada">No hay equipos con esa búsqueda.</div>'}`;
 }
 const TM = [['arauco', 'Arauco'], ['naranjo', 'Naranjo'], ['azul', 'Azul'], ['bosque', 'Bosque'], ['ciruela', 'Ciruela'], ['grafito', 'Grafito']];
 let C = { t: 'arauco', m: 'auto', l: 'n', a: '30' }; try { Object.assign(C, JSON.parse(ls('ins_aj') || '{}')); } catch (e) {}
@@ -623,8 +642,8 @@ async function bota(id) {
   repinta(); envia();
 }
 const A = {
-  abre, vuelve, aj() { va({ v: 'aj' }); }, tab(x) { S.tab = +x; S.sub = ''; draw(); }, fam(x) { S.f = x; ver = 60; draw(); scrollTo(0, 0); },
-  ruta(x) { if (S.v !== 'ini') va({ v: 'ini', q: '', f: '', ru: x }); else { S.ru = x; draw(); } }, limpia() { S.q = S.f = S.ru = ''; draw(); }, mas() { ver += 100; repinta(); },
+  abre, vuelve, aj() { va({ v: 'aj' }); }, tab(x) { S.tab = +x; S.sub = ''; draw(); }, tipo(x) { S.tp = x; ver = 60; draw(); scrollTo(0, 0); }, fam(x) { S.f = x; S.tp = ''; ver = 60; draw(); scrollTo(0, 0); const c = $('.chips .on'); if (c) c.parentNode.scrollLeft = c.offsetLeft - (c.parentNode.clientWidth - c.offsetWidth) / 2; },
+  ruta(x) { if (S.v !== 'ini') va({ v: 'ini', q: '', f: '', tp: '', ru: x }); else { S.ru = x; draw(); } }, limpia() { S.q = S.f = S.tp = S.ru = ''; draw(); }, mas() { ver += 100; repinta(); },
   sync() { baja(2).then(envia); }, cola() { va({ v: 'cola' }); }, pon(x, b) { C[b.dataset.k] = x; ls('ins_aj', JSON.stringify(C)); const y = scrollY; draw(); scrollTo(0, y); },
   edita: editar, banda: hojaBanda, addRep: hojaRep, ok() { if (ED && ED.fin) ED.fin(); }, sinBanda() { ED.fin(1); }, cierra, bota,
   mio(id) { const q = COLA.find(x => x.id === id); q.cambios.forEach(c => { const k = q.conf.find(y => y.campo === c.campo); if (k) c.antes = k.actual; }); q.conf = null; aplicaLocal(q.tag, q.cambios, 1); guardaCola(); repinta(); envia(); },
