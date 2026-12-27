@@ -24,7 +24,7 @@
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bus{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0 10px}.q{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:28px;padding:0 8px 0 20px;height:60px;box-shadow:0 3px 14px #0000000f}.q input{flex:1;min-width:0;border:0;background:none;color:inherit;font:600 21px Fig;outline:0;height:100%}.q input::placeholder{color:var(--mut);font-weight:400}
 .hero{background:var(--deep);color:#fff;border-radius:28px;padding:18px 20px;margin:4px 0 14px;display:flex;justify-content:space-between;align-items:center}.hero b{font-size:40px;letter-spacing:-.03em;line-height:1;display:block}.hero span{color:#ffffffd0;font-size:16px}.hero .ok{background:var(--lima);color:#23221A;border-radius:20px;padding:8px 14px;font-weight:700;font-size:16px}
-.fam{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}.fam button{background:var(--card);border-radius:22px;padding:13px 14px}.fam svg{color:var(--txt);width:28px;height:28px}.fam b{display:block;margin-top:6px;line-height:1.15;font-size:17px}.fam small{color:var(--mut);font-size:15px}
+.fam{display:grid;grid-template-columns:repeat(3,auto);gap:8px;margin-bottom:20px}.fam button{background:var(--card);border-radius:22px;padding:13px 10px}.fam svg{color:var(--txt);width:28px;height:28px}.fam b{display:block;margin-top:6px;line-height:1.15;font-size:clamp(15px,4.3vw,17px)}.fam small{color:var(--mut);font-size:15px}
 h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}.it{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:12px 14px;margin-bottom:8px;width:100%}.it .c{width:46px;height:46px;border-radius:16px;background:var(--soft);color:var(--txt);display:grid;place-items:center;flex:none}.it div{min-width:0;flex:1}.it b{font-size:20px;letter-spacing:.01em;display:block;line-height:1.2}.it p{margin:0;color:var(--mut);font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}mark{background:var(--lima);color:#23221A;border-radius:4px}
 .tps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tps button{flex:1 0 auto;min-width:calc(33.3% - 6px);max-width:100%;background:var(--card);border-radius:16px;padding:9px 12px;min-height:58px}.tps b{display:block;font-size:16px;line-height:1.2}.tps small{font-size:15px;color:var(--mut)}.tps .st{background:none;box-shadow:inset 0 0 0 1.5px var(--soft)}.tps .st b{color:var(--mut)}.tpc small{font-size:15px;font-weight:500;color:var(--mut);margin-left:3px}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.chip{background:var(--card);border-radius:22px;padding:10px 16px;font-weight:600;font-size:16px;white-space:nowrap}.chip.on{background:var(--deep);color:#fff}
 .cab{background:var(--deep);color:#fff;border-radius:28px;padding:18px 20px;margin-bottom:12px}.cab .t{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.cab p{margin:4px 0 0;color:#ffffffdd;line-height:1.3}.cab .ub{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:17px}.cab .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cab .r span{background:#ffffff1f;border-radius:16px;padding:6px 13px;font-weight:600;font-size:16px}.cab .r .m{background:var(--lima);color:#23221A}
@@ -42,7 +42,7 @@ h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}.it{display:flex;gap:14p
 .btn:disabled{opacity:.5}.conf{background:var(--card);border-radius:20px;padding:14px 16px;margin-top:12px}.conf p{margin:4px 0}.a{color:var(--txt);font-weight:700}.fi em:empty{display:none}
 #app{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}.top{padding-top:env(safe-area-inset-top,0px)}h1,h2,h3{text-wrap:balance}
 .gira{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:900px){.tps button{min-width:130px}.tps button:hover{box-shadow:0 0 0 2px var(--txt)}#app{max-width:1120px;padding:22px 32px 48px}.fam{grid-template-columns:repeat(6,1fr)}.lis,.sec{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.lis .it,.sec .card{margin:0}.it:hover,.fam button:hover,.chip:not(.on):hover{box-shadow:0 0 0 2px var(--txt)}.velo{align-items:center}.hoja{border-radius:28px;max-width:560px}.ajs{max-width:620px;margin:auto}}
+@media(min-width:900px){.tps button{min-width:130px}.tps button:hover{box-shadow:0 0 0 2px var(--txt)}#app{max-width:1120px;padding:22px 32px 48px}.fam{grid-template-columns:repeat(5,1fr)}.lis,.sec{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.lis .it,.sec .card{margin:0}.it:hover,.fam button:hover,.chip:not(.on):hover{box-shadow:0 0 0 2px var(--txt)}.velo{align-items:center}.hoja{border-radius:28px;max-width:560px}.ajs{max-width:620px;margin:auto}}
 .q input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}.bn .bar{min-width:0}.bn b{flex:none}
 @media(min-width:900px){.lis,.sec{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -70,7 +70,7 @@ h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}.it{display:flex;gap:14p
 <div id="app"></div>
 <div id="toast" role="status"></div>
 <script>
-const P={mas:'M12 5v14M5 12h14',ok:'M5 12.500l4.500 4.500L19 7.500',alerta:'M12 4l9 16H3zM12 10v4M12 17h.01',nube:'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.500 4.300 4.300 0 0 0 7 18z',eng:'M12 15.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM19.400 13.500l1.600 1.200-2 3.500-1.900-.8a7.500 7.500 0 0 1-2.500 1.500L14.300 21h-4.600l-.3-2.100a7.500 7.500 0 0 1-2.500-1.500l-1.900.8-2-3.500 1.600-1.200a7.500 7.500 0 0 1 0-3L3 9.300l2-3.500 1.900.8a7.500 7.500 0 0 1 2.500-1.500L9.700 3h4.600l.3 2.100a7.500 7.500 0 0 1 2.500 1.500l1.900-.8 2 3.500-1.600 1.200a7.500 7.500 0 0 1 0 3z',lupa:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',x:'M6 6l12 12M18 6L6 18',atras:'M15 5l-7 7 7 7',flujo:'M3 8c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0',presion:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 12l4-4M7 12h.01M12 7h.01M17 13h.01',temp:'M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0zM12 9v8',nivel:'M5 3v18h14V3M5 12c2.3-2 4.700 2 7 0s4.700 2 7 0',valv:'M4 8v10l8-5 8 5V8l-8 5zM12 13V5M8 5h8',otro:'M4 12h4l2-6 4 12 2-6h4',switch:'M4 17h5l8-8M17 17h3M9 17h.01',anal:'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8',pin:'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 10h.01',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6',carp:'M3 6h6l2 3h10v10H3z',ruta:'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7'};
+const P={mas:'M12 5v14M5 12h14',ok:'M5 12.500l4.500 4.500L19 7.500',alerta:'M12 4l9 16H3zM12 10v4M12 17h.01',nube:'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.500 4.300 4.300 0 0 0 7 18z',eng:'M12 15.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM19.400 13.500l1.600 1.200-2 3.500-1.900-.8a7.500 7.500 0 0 1-2.500 1.500L14.300 21h-4.600l-.3-2.100a7.500 7.500 0 0 1-2.500-1.500l-1.900.8-2-3.500 1.600-1.200a7.500 7.500 0 0 1 0-3L3 9.300l2-3.500 1.900.8a7.500 7.500 0 0 1 2.500-1.500L9.700 3h4.600l.3 2.100a7.500 7.500 0 0 1 2.500 1.500l1.900-.8 2 3.500-1.600 1.200a7.500 7.500 0 0 1 0 3z',lupa:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',x:'M6 6l12 12M18 6L6 18',atras:'M15 5l-7 7 7 7',flujo:'M3 8c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0',presion:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 12l4-4M7 12h.01M12 7h.01M17 13h.01',temp:'M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0zM12 9v8',nivel:'M5 3v18h14V3M5 12c2.3-2 4.700 2 7 0s4.700 2 7 0',valv:'M4 8v10l8-5 8 5V8l-8 5zM12 13V5M8 5h8',otro:'M4 12h4l2-6 4 12 2-6h4',switch:'M4 17h5l8-8M17 17h3M9 17h.01',consist:'M3 5h18M3 19h18M12 10.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM12 10.500V7.500M13.300 12.800l2.700 1.500M10.700 12.800l-2.700 1.500',anal:'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8',pin:'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 10h.01',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6',carp:'M3 6h6l2 3h10v10H3z',ruta:'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7'};
 // De los datos de la planilla al modelo 3D: [familia, variante, tamaño]. g(columna) entrega el dato limpio.
 function mapaV(g){
  const lim=k=>{const x=String(g(k)??'').trim();return/^(-|--|N\/A|SIN DATOS)$/.test(x)?'':x};
@@ -285,7 +285,7 @@ document.addEventListener('input', e => {
   const t = e.target; if (t.id === 'cq') { S.cq = t.value; ver = 60; $('#cl').innerHTML = catL(); } else if (ED && ED.g && /^g-/.test(t.id)) ED.g[t.id.slice(2)] = t.value;
 });
 
-const VERSION = '1.6';
+const VERSION = '1.7';
 // La misma pantalla sirve para la APK (API con clave) y para la web de Apps Script (google.script.run).
 const GAS = typeof google !== 'undefined' && !!(google.script && google.script.run);
 const $ = s => document.querySelector(s);
@@ -326,7 +326,7 @@ async function api(fn, ...args) {
 }
 
 // ---------- Datos ----------
-const FAM = [['flujo', 'Flujo', /^(FT|FTT|FIT|FE)$/], ['presion', 'Presión', /^(PT|PDT|PIT)$/], ['temp', 'Temperatura', /^(TT|TE|TIT)$/], ['nivel', 'Nivel', /^(LT|LTX|LIT)$/], ['valv', 'Válvulas', /(CV|SV|RV)[A-Z]?$/], ['anal', 'Analítica', /^(AT|CT|NT|DT|XAT|AI)$/], ['switch', 'Switches', /(SL|SH|SLL|SHH|LS|ZS)$/], ['otro', 'Otros', /./]];
+const FAM = [['flujo', 'Flujo', /^(FT|FTT|FIT|FE)$/], ['presion', 'Presión', /^(PT|PDT|PIT)$/], ['temp', 'Temperatura', /^(TT|TE|TIT)$/], ['nivel', 'Nivel', /^(LT|LTX|LIT)$/], ['valv', 'Válvulas', /(CV|SV|RV)[A-Z]?$/], ['anal', 'Analítica', /^(AT|CT|DT|XAT|AI)$/], ['consist', 'Consistencia', /^(NT|NIT|NE)$/], ['switch', 'Switches', /(SL|SH|SLL|SHH|LS|ZS)$/], ['otro', 'Otros', /./]];
 const NORMAL = ['Normal mín', 'Normal máx', 'Normal unidad', 'Normal comentario'];
 let T = null, L = [], K = {}, X = {}, RU = {}, RT = {}, CJ = {}, COLA = [], REC = [], DOC = {};
 let enCurso = null, hora = 0, bajando = false, enviando = false, falla = '';
@@ -338,7 +338,7 @@ const crudo = (r, c) => K[c] === undefined ? '' : String(r[K[c]] ?? '').trim();
 function indexa(r) {
   CAT = null;
   const k = clave(r[0]), f = (k.replace(/^\d+/, '').match(/^[A-Z]+/) || [''])[0];
-  r.t = r[0]; r.k = k; r.f = FAM.find(x => x[2].test(f)) || FAM[7]; r.sv = /SV/.test(f); r.ru = RU[k] || null;
+  r.t = r[0]; r.k = k; r.f = FAM.find(x => x[2].test(f)) || FAM[FAM.length - 1]; r.sv = /SV/.test(f); r.ru = RU[k] || null;
   r.d = v(r.ru && r.ru[4]) || dato(r, 'Servicio');
   r.b = pl([r.t, k, dato(r, 'Servicio'), r.d, 'Marca Modelo|Sensor marca|Sensor modelo|Transm. marca|Transm. modelo'.split('|').map(c => dato(r, c)).join(' '), dato(r, 'Marca'), dato(r, 'Modelo'), dato(r, 'Válv. actuador marca'), dato(r, 'Válv. actuador'), dato(r, 'Ubicación'), dato(r, 'Tipo'), dato(r, 'Sensor tipo'), 'ruta ' + nRuta(r)].join(' '));
 }
@@ -528,7 +528,7 @@ function avisoCola() {
 }
 function lista() {
   if (!T) return `<div class="nada">${bajando ? 'Bajando los equipos por primera vez. Puede tardar unos segundos.' : 'No se pudieron bajar los equipos.<button class="btn" data-a="sync">Reintentar</button>'}</div>`;
-  if (!S.q && !S.f && !S.ru) return `<div class="hero"><div><b>${mil(L.length)}</b><span>equipos en este ${GAS ? 'navegador' : 'dispositivo'}</span></div><button class="ok" data-a="sync" id="est">${estado()}</button></div>${avisoCola()}<div class="fam">${FAM.slice(0, 6).map(f => `<button data-a="fam" data-x="${f[1]}">${I(f[0])}<b>${f[1]}</b><small>${L.filter(r => r.f === f).length}</small></button>`).join('')}</div>${REC.filter(k => X[k]).length ? `<h2>Recientes</h2><div class="lis">${REC.map(k => X[k]).filter(Boolean).map(it).join('')}</div>` : '<p class="mut">Los equipos que abras quedarán aquí.</p>'}`;
+  if (!S.q && !S.f && !S.ru) return `<div class="hero"><div><b>${mil(L.length)}</b><span>equipos en este ${GAS ? 'navegador' : 'dispositivo'}</span></div><button class="ok" data-a="sync" id="est">${estado()}</button></div>${avisoCola()}<div class="fam">${FAM.map(f => `<button data-a="fam" data-x="${f[1]}">${I(f[0])}<b>${f[1]}</b><small>${L.filter(r => r.f === f).length}</small></button>`).join('')}</div>${REC.filter(k => X[k]).length ? `<h2>Recientes</h2><div class="lis">${REC.map(k => X[k]).filter(Boolean).map(it).join('')}</div>` : '<p class="mut">Los equipos que abras quedarán aquí.</p>'}`;
   let o = busca(), tp = '';
   if (S.f) {
     const c = {}; o.forEach(r => { const t = tipoDe(r); c[t] = (c[t] || 0) + 1; });
