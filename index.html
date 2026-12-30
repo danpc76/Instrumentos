@@ -20,7 +20,7 @@
 .fi{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 0;border-top:1px solid var(--line)}.fi:first-of-type{border:0}.fi div{flex:1}.fi b{font-weight:650;display:block;line-height:1.25}.fi small{color:var(--mut);font-size:16px}.fi em{font-style:normal;color:var(--txt);font-weight:700;font-size:16px}
 #app.gr{zoom:1.12}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.4 Fig,system-ui,sans-serif}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-#app{max-width:480px;margin:0 auto;padding:14px 16px 40px;min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}h1{font-size:32px;letter-spacing:-.03em;margin:0;line-height:1.1}.mut{color:var(--mut);font-size:16px}.ib{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}
+#app{max-width:480px;margin:0 auto;padding:14px 16px 40px;min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}h1{font-size:32px;letter-spacing:-.03em;margin:0;line-height:1.1}.mut{color:var(--mut);font-size:16px}.ib{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}.nv{margin-left:auto;margin-right:10px;background:var(--deep);color:#fff;font-size:32px;font-weight:500;line-height:1}.nv[hidden]{display:none}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bus{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0 10px}.q{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:28px;padding:0 8px 0 20px;height:60px;box-shadow:0 3px 14px #0000000f}.q input{flex:1;min-width:0;border:0;background:none;color:inherit;font:600 21px Fig;outline:0;height:100%}.q input::placeholder{color:var(--mut);font-weight:400}
 .hero{background:var(--deep);color:#fff;border-radius:28px;padding:18px 20px;margin:4px 0 14px;display:flex;justify-content:space-between;align-items:center}.hero b{font-size:40px;letter-spacing:-.03em;line-height:1;display:block}.hero span{color:#ffffffd0;font-size:16px}.hero .ok{background:var(--lima);color:#23221A;border-radius:20px;padding:8px 14px;font-weight:700;font-size:16px}
@@ -285,7 +285,7 @@ document.addEventListener('input', e => {
   const t = e.target; if (t.id === 'cq') { S.cq = t.value; ver = 60; $('#cl').innerHTML = catL(); } else if (ED && ED.g && /^g-/.test(t.id)) ED.g[t.id.slice(2)] = t.value;
 });
 
-const VERSION = '2.1';
+const VERSION = '2.2';
 // La misma pantalla sirve para la APK (API con clave) y para la web de Apps Script (google.script.run).
 const GAS = typeof google !== 'undefined' && !!(google.script && google.script.run);
 const $ = s => document.querySelector(s);
@@ -360,7 +360,13 @@ function monta(d) {
   d.io.forEach(x => { if (x[0]) CJ[clave(x[0])] = v(x[1]); });
   L = d.d; L.forEach(r => { indexa(r); X[r.k] = r; });
   // Lo que falta por enviar se vuelve a poner encima de lo recién bajado.
-  COLA.forEach(q => { if (q.cambios) aplicaLocal(q.tag, q.cambios, q.conf ? 0 : 1); });
+  COLA.forEach(q => { if (q.nuevo && !X[clave(q.tag)]) filaNueva(q.nuevo); if (q.cambios) aplicaLocal(q.tag, q.cambios, q.conf ? 0 : 1); });
+}
+// Equipo creado en la app: se ve al tiro, aunque todavía no llegue a la planilla.
+function filaNueva(n) {
+  const r = new Array(T.h.length).fill(''); r[0] = n.tag;
+  Object.keys(n.campos).forEach(c => { if (K[c] !== undefined) r[K[c]] = n.campos[c]; });
+  L.push(r); indexa(r); X[r.k] = r; return r;
 }
 function aplicaLocal(tag, cs, si) {
   const r = X[clave(tag)]; if (!r || !si) return;
@@ -383,10 +389,14 @@ async function envia() {
   if (enviando || !conectada()) return; enviando = true;
   try {
     for (const q of COLA.slice()) {
-      if (q.conf || q.err || COLA.some(o => o !== q && o.tag === q.tag && o.conf && COLA.indexOf(o) < COLA.indexOf(q))) continue;
+      if (q.conf || q.err || COLA.some(o => o !== q && o.tag === q.tag && (o.conf || o.nuevo && o.err) && COLA.indexOf(o) < COLA.indexOf(q))) continue;
       try {
         enCurso = q;
-        if (q.mant) { const x = await api('guardarMant', q.mant), i = T.mant.findIndex(f => f[0] === q.mant.id); if (i < 0) T.mant.push(x.fila); else T.mant[i] = x.fila; }
+        if (q.nuevo) {
+          const x = await api('crearEquipo', q.nuevo, q.id); ponFila(q.tag, x.fila);
+          if (!x.ok) throw new Error('Ese TAG ya estaba en la planilla, así que no se creó otro. Se muestran los datos que ya tenía.');
+        }
+        else if (q.mant) { const x = await api('guardarMant', q.mant), i = T.mant.findIndex(f => f[0] === q.mant.id); if (i < 0) T.mant.push(x.fila); else T.mant[i] = x.fila; }
         else if (q.borra) { await api('borrarMant', q.borra); T.mant = T.mant.filter(f => f[0] !== q.borra); }
         else if (q.sap) {
           const x = await api('guardarSap', q.sap.rep, q.sap);
@@ -415,6 +425,7 @@ const OP = {
   norma: ['ANSI B16.5', 'DIN EN 1092-1', 'JIS B2220', 'Tri-clamp ISO 2852', 'NPT', 'Otra'], conex: ['Wafer', 'Brida', 'Roscada', 'Tri-clamp', 'Soldada', 'Inserción'], orient: ['Horizontal', 'Vertical', 'Inclinada'],
   flujo: ['→ Izquierda a derecha', '← Derecha a izquierda', '↓ Arriba hacia abajo', '↑ Abajo hacia arriba'], hilos: ['2 hilos', '4 hilos'], tension: ['24 VDC (lazo)', '24 VDC', '220 VAC', 'Neumática'],
   senal: ['4-20 mA', '0-20 mA', 'Digital', 'Discreta'], proto: ['HART', 'Foundation Fieldbus', 'Profibus PA', 'Profibus DP', 'Modbus', 'Ninguno'], falla: ['Cierra', 'Abre', 'Última posición'],
+  tipo: [...new Set(Object.values(TIPOS))].sort((a, b) => a.localeCompare(b)),
   accion: ['Resorte abre', 'Resorte cierra', 'Doble acción'], carrera: ['90°', 'Lineal'], fin: ['Switch', 'Transmisor posición', 'No tiene'], sino: ['Sí', 'No']
 };
 const SEN = ['Comando/Medición', 'SW abierto', 'SW cerrado', 'Posición'];
@@ -545,7 +556,7 @@ function lista() {
     } else if (ks.length > 1) tp = `<div class="tps">${ks.map(k => `<button class="${k === SINT ? 'st' : ''}" data-a="tipo" data-x="${E(k)}"><b>${E(k)}</b><small>${c[k]}</small></button>`).join('')}</div>`;
   }
   const dos = S.f === 'Válvulas' && !S.q && !S.ru && !S.tp ? `<div class="dosb ti"><button data-a="aEst">${I('graf')}<b>Estadística de fallas</b><small>Todas las válvulas</small></button><button data-a="aCat">${I('caja')}<b>Buscar repuestos</b><small>Por modelo o SAP</small></button></div>` : '';
-  return `<div class="chips">${S.ru ? `<button class="chip on" data-a="ruta" data-x="">Ruta ${E(S.ru)} ✕</button>` : ''}<button class="chip ${S.f ? '' : 'on'}" data-a="fam" data-x="">Todos</button>${FAM.map(f => `<button class="chip ${S.f === f[1] ? 'on' : ''}" data-a="fam" data-x="${f[1]}">${f[1]}</button>`).join('')}</div>${tp}${dos}<p class="mut" style="margin:0 0 10px" role="status">${mil(o.length)} ${o.length === 1 ? 'equipo' : 'equipos'}</p><div class="lis">${o.slice(0, ver).map(it).join('')}</div>${o.length > ver ? `<button class="btn s" data-a="mas">Ver más</button>` : ''}${o.length ? '' : '<div class="nada">No hay equipos con esa búsqueda.</div>'}`;
+  return `<div class="chips">${S.ru ? `<button class="chip on" data-a="ruta" data-x="">Ruta ${E(S.ru)} ✕</button>` : ''}<button class="chip ${S.f ? '' : 'on'}" data-a="fam" data-x="">Todos</button>${FAM.map(f => `<button class="chip ${S.f === f[1] ? 'on' : ''}" data-a="fam" data-x="${f[1]}">${f[1]}</button>`).join('')}</div>${tp}${dos}<p class="mut" style="margin:0 0 10px" role="status">${mil(o.length)} ${o.length === 1 ? 'equipo' : 'equipos'}</p><div class="lis">${o.slice(0, ver).map(it).join('')}</div>${o.length > ver ? `<button class="btn s" data-a="mas">Ver más</button>` : ''}${o.length ? '' : `<div class="nada">No hay equipos con esa búsqueda.${T.editar && TAGOK.test(clave(S.q)) ? `<button class="btn" data-a="nuevo" data-x="${E(clave(S.q))}">Crear ${E(clave(S.q))}</button>` : ''}</div>`}`;
 }
 const TM = [['arauco', 'Arauco'], ['naranjo', 'Naranjo'], ['azul', 'Azul'], ['bosque', 'Bosque'], ['ciruela', 'Ciruela'], ['grafito', 'Grafito']];
 let C = { t: 'arauco', m: 'auto', l: 'n', a: '30' }; try { Object.assign(C, JSON.parse(ls('ins_aj') || '{}')); } catch (e) {}
@@ -560,7 +571,7 @@ function ajustes() {
 }
 function cola() {
   return `<div class="ajs">${cabeza('Cambios')}${COLA.map(q => {
-    const s = q.mant ? `Trabajo del ${fecha(q.mant.fecha)}: ${E(q.mant.trabajo)}` : q.borra ? 'Borrar un trabajo del historial' : q.sap ? `Código SAP: ${E(q.sap.sap || 'vacío')}` : q.rep ? `Repuesto SAP ${E(q.rep.sap)}` : q.cambios.map(c => `${E(c.campo)}: ${E(c.despues || 'vacío')}`).join('<br>');
+    const s = q.nuevo ? 'Equipo nuevo' + Object.keys(q.nuevo.campos).filter(c => q.nuevo.campos[c]).map(c => `<br>${E(c)}: ${E(q.nuevo.campos[c])}`).join('') : q.mant ? `Trabajo del ${fecha(q.mant.fecha)}: ${E(q.mant.trabajo)}` : q.borra ? 'Borrar un trabajo del historial' : q.sap ? `Código SAP: ${E(q.sap.sap || 'vacío')}` : q.rep ? `Repuesto SAP ${E(q.rep.sap)}` : q.cambios.map(c => `${E(c.campo)}: ${E(c.despues || 'vacío')}`).join('<br>');
     return `<section class="set"><h2 style="margin-bottom:4px">${E(q.tag)}</h2><p style="margin:0">${s}</p>${q.conf ? `<div class="falta" style="border:0;padding-bottom:0">Alguien ya lo había cambiado en la planilla.</div>${q.conf.map(c => `<div class="conf"><b>${E(c.campo)}</b><p>En la planilla: <b>${E(c.actual || 'vacío')}</b></p><p>Tú escribiste: <b>${E((q.cambios.find(x => x.campo === c.campo) || {}).despues || 'vacío')}</b></p></div>`).join('')}<button class="btn" data-a="mio" data-x="${q.id}">Usar lo que escribí</button><button class="btn s" style="background:var(--soft)" data-a="bota" data-x="${q.id}">Dejar lo de la planilla</button>`
       : q.err ? `<div class="falta" style="border:0">${E(q.err)}</div><button class="btn" data-a="reint" data-x="${q.id}">Reintentar</button><button class="btn s" style="background:var(--soft)" data-a="bota" data-x="${q.id}">Descartar</button>` : `<p class="mut" style="margin:6px 0 0">Esperando conexión</p>`}</section>`;
   }).join('') || '<div class="nada">No hay cambios por enviar.</div>'}</div>`;
@@ -576,10 +587,10 @@ function draw() {
   if (S.v === 'cola') { a.innerHTML = cola(); return; }
   if (S.v === 'est' && T) { a.innerHTML = estad(); return; }
   if (S.v === 'cat' && T) { a.innerHTML = cat(); return; }
-  a.innerHTML = `${PILA.length ? cabeza(S.ru ? 'Ruta ' + E(S.ru) : 'Buscar') : `<div class="top"><h1>Instrumentos</h1><button class="ib" data-a="aj" aria-label="Ajustes">${I('eng')}</button></div>`}<div class="bus"><label class="q">${I('lupa')}<input id="q" type="search" enterkeyhint="search" placeholder="TAG, servicio o marca" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar" value="${E(S.q)}"><button class="ib" data-a="limpia" aria-label="Borrar" style="background:none;visibility:${S.q || S.f || S.ru ? 'visible' : 'hidden'}">${I('x')}</button></label></div><div id="l">${lista()}</div>`;
+  a.innerHTML = `${PILA.length ? cabeza(S.ru ? 'Ruta ' + E(S.ru) : 'Buscar') : `<div class="top"><h1>Instrumentos</h1><button class="ib nv" data-a="nuevo" aria-label="Agregar un equipo nuevo" ${T && T.editar ? '' : 'hidden'}>+</button><button class="ib" data-a="aj" aria-label="Ajustes">${I('eng')}</button></div>`}<div class="bus"><label class="q">${I('lupa')}<input id="q" type="search" enterkeyhint="search" placeholder="TAG, servicio o marca" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar" value="${E(S.q)}"><button class="ib" data-a="limpia" aria-label="Borrar" style="background:none;visibility:${S.q || S.f || S.ru ? 'visible' : 'hidden'}">${I('x')}</button></label></div><div id="l">${lista()}</div>`;
 }
 // Refresca sin cortar lo que se está escribiendo.
-function repinta() { if (S.v === 'cat' && $('#cl') && !$('.velo')) { $('#cl').innerHTML = catL(); return; } if ($('.velo') || !conectada() || S.v === 'conex') return; if (S.v === 'ini' && $('#l')) $('#l').innerHTML = lista(); else { const y = scrollY; draw(); scrollTo(0, y); } }
+function repinta() { if (S.v === 'cat' && $('#cl') && !$('.velo')) { $('#cl').innerHTML = catL(); return; } if ($('.velo') || !conectada() || S.v === 'conex') return; if (S.v === 'ini' && $('#l')) { $('#l').innerHTML = lista(); const nb = $('.nv'); if (nb) nb.hidden = !(T && T.editar); } else { const y = scrollY; draw(); scrollTo(0, y); } }
 function pintaEstado() { const e = $('#est'); if (e) e.textContent = estado(); else if (S.v === 'aj' || !T) repinta(); }
 function va(o) {
   PILA.push([{ ...S }, scrollY]); Object.assign(S, o); ver = 60;
@@ -637,6 +648,41 @@ function hojaBanda() {
     if (cs.length) manda(r, cs); else cierra();
   };
 }
+// ---------- Equipo nuevo ----------
+const TAGOK = /^0?\d{3}[A-Z]/;
+const NUEVO = [['Servicio', 'Servicio'], ['Tipo', 'Tipo', 'tipo'], ['Ubicación física', 'Ubicación'], ['Rango', 'Rango'], ['Hilos', 'Hilos', 'hilos'], ['Tensión', 'Tensión alimentación', 'tension'], ['Panel alimentación', 'Panel alimentación'], ['Circuito', 'Circuito']];
+function hojaNuevo(pre) {
+  if (!T || !T.editar) return;
+  ED = {};
+  hoja('Equipo nuevo', 'Queda al final de la hoja INSTRUMENTOS. Lo demás lo completas después con Editar.',
+    `<label class="cam">TAG<input id="n0" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Por ejemplo 247FT017" value="${E(pre || '')}"></label><p class="mut" id="n1" style="margin:-6px 0 0;min-height:1.4em">${E(pistaTag(pre))}</p>` +
+    NUEVO.filter(c => K[c[1]] !== undefined).map(([l, c, o]) => campo(l, c, o, '')).join(''), 'Crear equipo');
+  if (!pre) setTimeout(() => { const i = $('#n0'); if (i) i.focus(); }, 50);
+  ED.fin = () => {
+    const k = clave($('#n0').value), e = t => { $('#be').textContent = t; };
+    if (!k) return e('Falta el TAG.');
+    if (!TAGOK.test(k)) return e('El TAG parte con el área (3 números) y las letras, por ejemplo 247FT017.');
+    if (X[k]) { toast('Ese TAG ya existe'); return deHojaAFicha(k); }
+    const campos = {}; document.querySelectorAll('.hoja [data-h]').forEach(x => { campos[x.dataset.h] = x.value.trim().replace(/\s*\n\s*/g, ' '); });
+    const n = { tag: k, campos };
+    filaNueva(n); encola({ tag: k, nuevo: n }); toast('Equipo creado'); deHojaAFicha(k);
+  };
+}
+// La hoja ocupa una entrada del historial: la ficha la reemplaza, así el botón atrás vuelve directo a la búsqueda.
+function deHojaAFicha(k) {
+  const v = $('.velo'); if (v) v.remove(); document.body.style.overflow = ''; ED = null;
+  REC = [k, ...REC.filter(x => x !== k)].slice(0, 8); pone('rec', REC);
+  PILA.push([{ ...S }, scrollY]); Object.assign(S, { v: 'ficha', id: k, tab: 0, sub: '' });
+  if (!GAS) history.replaceState({ n: PILA.length }, '');
+  draw(); scrollTo(0, 0); traeDocs(X[k]);
+}
+function pistaTag(t) {
+  const k = clave(t); if (!k) return '';
+  if (!TAGOK.test(k)) return 'Debe partir con 3 números y luego letras.';
+  if (X[k]) return 'Ya existe. Al crear, se abre su ficha.';
+  const f = (k.replace(/^\d+/, '').match(/^[A-Z]+/) || [''])[0];
+  return 'Quedará como ' + k + ', en ' + (FAM.find(x => x[2].test(f)) || FAM[FAM.length - 1])[1] + '.';
+}
 function hojaRep() {
   const r = X[S.id]; ED = {};
   hoja('Agregar repuesto', r.t, `<label class="cam">Código SAP<input id="r1" inputmode="numeric" autocomplete="off"></label><label class="cam">Descripción<textarea id="r2" rows="1"></textarea></label><label class="cam">Cantidad<input id="r3" inputmode="numeric" autocomplete="off"></label>`, 'Agregar');
@@ -644,6 +690,7 @@ function hojaRep() {
 }
 async function bota(id) {
   const q = COLA.find(x => x.id === id); COLA = COLA.filter(x => x !== q); await guardaCola();
+  if (q && q.nuevo && !q.err) { const k = clave(q.tag); L.splice(L.indexOf(X[k]), 1); delete X[k]; REC = REC.filter(x => x !== k); await guardaDatos(); }
   if (q && q.cambios && !q.conf) { q.cambios.forEach(c => aplicaLocal(q.tag, [{ campo: c.campo, despues: c.antes }], 1)); await guardaDatos(); }
   repinta(); envia();
 }
@@ -651,7 +698,7 @@ const A = {
   abre, vuelve, aj() { va({ v: 'aj' }); }, tab(x) { S.tab = +x; S.sub = ''; draw(); }, tipo(x) { S.tp = x; ver = 60; draw(); scrollTo(0, 0); }, fam(x) { S.f = x; S.tp = ''; ver = 60; draw(); scrollTo(0, 0); const c = $('.chips .on'); if (c) c.parentNode.scrollLeft = c.offsetLeft - (c.parentNode.clientWidth - c.offsetWidth) / 2; },
   ruta(x) { if (S.v !== 'ini') va({ v: 'ini', q: '', f: '', tp: '', ru: x }); else { S.ru = x; draw(); } }, limpia() { S.q = S.f = S.tp = S.ru = ''; draw(); }, mas() { ver += 100; repinta(); },
   sync() { baja(2).then(envia); }, cola() { va({ v: 'cola' }); }, pon(x, b) { C[b.dataset.k] = x; ls('ins_aj', JSON.stringify(C)); const y = scrollY; draw(); scrollTo(0, y); },
-  edita: editar, banda: hojaBanda, addRep: hojaRep, ok() { if (ED && ED.fin) ED.fin(); }, sinBanda() { ED.fin(1); }, cierra, bota,
+  edita: editar, banda: hojaBanda, addRep: hojaRep, nuevo: x => hojaNuevo(x), ok() { if (ED && ED.fin) ED.fin(); }, sinBanda() { ED.fin(1); }, cierra, bota,
   mio(id) { const q = COLA.find(x => x.id === id); q.cambios.forEach(c => { const k = q.conf.find(y => y.campo === c.campo); if (k) c.antes = k.actual; }); q.conf = null; aplicaLocal(q.tag, q.cambios, 1); guardaCola(); repinta(); envia(); },
   reint(id) { const q = COLA.find(x => x.id === id); q.err = null; if (q.actual !== undefined) { q.sap.antes = q.actual; delete q.actual; } guardaCola(); repinta(); envia(); },
   conex() { va({ v: 'conex' }); },
@@ -672,6 +719,7 @@ Object.assign(A, AV);
 document.addEventListener('click', e => { if (e.target.classList.contains('velo')) return ED && ED.fijo ? 0 : cierra(); const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset.x, b); });
 document.addEventListener('input', e => {
   const t = e.target; if (t.tagName === 'TEXTAREA') crece(t);
+  if (t.id === 'n0') { const p = $('#n1'); if (p) p.textContent = pistaTag(t.value); }
   if (t.id !== 'q') { const x = $('#be'); if (x) x.textContent = ''; return; }
   S.q = t.value; ver = 60; $('#l').innerHTML = lista(); $('[data-a=limpia]').style.visibility = S.q || S.f || S.ru ? 'visible' : 'hidden';
 });
